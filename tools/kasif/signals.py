@@ -310,10 +310,43 @@ def _strings(body):
     return re.findall(r"[\"']([^\"'\n]+)[\"']", body)
 
 
+_ARRAY_START = re.compile(r"^[ \t]*([A-Za-z0-9_.-]+)[ \t]*=[ \t]*\[")
+
+
+def _bracket_delta(s):
+    """Net [ minus ] in a TOML line, ignoring quoted text and comments."""
+    depth, quote = 0, None
+    for ch in s:
+        if quote:
+            if ch == quote:
+                quote = None
+        elif ch in "\"'":
+            quote = ch
+        elif ch == "#":
+            break
+        elif ch == "[":
+            depth += 1
+        elif ch == "]":
+            depth -= 1
+    return depth
+
+
 def _arrays(body):
-    for m in re.finditer(
-            r"(?ms)^[ \t]*([A-Za-z0-9_.-]+)[ \t]*=[ \t]*\[(.*?)\](?=[ \t]*(?:#[^\n]*)?$)", body):
-        yield m.group(1), _strings(m.group(2))
+    """Yield (key, strings) for `key = [ ... ]` arrays; single linear pass."""
+    key, buf, depth = None, [], 0
+    for line in body.splitlines():
+        if key is None:
+            m = _ARRAY_START.match(line)
+            if not m:
+                continue
+            key, rest = m.group(1), line[m.end():]
+            depth, buf = 1 + _bracket_delta(rest), [rest]
+        else:
+            depth += _bracket_delta(line)
+            buf.append(line)
+        if depth <= 0:
+            yield key, _strings("\n".join(buf))
+            key, buf = None, []
 
 
 def _pyproject_regex(text):
@@ -407,12 +440,37 @@ def _is_manifest(rel):
             or re.match(r"^(?:docker-)?compose.*\.ya?ml$", base) is not None)
 
 
+_CFG_KEY = re.compile(r"^[ \t]*[\w-]+[ \t]*=(.*)$")
+
+
+def _cfg_values(body):
+    """Values of `key = value` entries in an ini section, with indented continuation lines."""
+    cur = None
+    for line in body.splitlines():
+        if line[:1] in (" ", "\t") and cur is not None and not _CFG_KEY.match(line):
+            cur.append(line)
+            continue
+        if cur is not None:
+            yield "\n".join(cur)
+            cur = None
+        m = _CFG_KEY.match(line)
+        if m:
+            cur = [m.group(1)]
+    if cur is not None:
+        yield "\n".join(cur)
+
+
+MAX_MANIFEST = 200_000
+
+
 def _parse_manifest(repo, rel, files_set, warnings):
     """Return (ecosystem, dependency names, entrypoints) or None."""
     base = rel.rsplit("/", 1)[-1]
-    text = _read_text(repo, rel, 1_000_000)
+    text = _read_text(repo, rel, MAX_MANIFEST)
     if text is None:
         return None
+    if len(text) >= MAX_MANIFEST:
+        warnings.append(f"{rel}: larger than {MAX_MANIFEST} bytes; only the start was parsed")
     eps = []
     if base == "package.json":
         try:
@@ -448,9 +506,8 @@ def _parse_manifest(repo, rel, files_set, warnings):
         names = []
         for sec, body in _toml_sections(text).items():
             if sec in ("options", "options.extras_require"):
-                for m in re.finditer(
-                        r"(?ms)^[ \t]*(?:install_requires|setup_requires|[\w-]+)[ \t]*=(.*?)(?=^\S|\Z)", body):
-                    for ln in m.group(1).splitlines():
+                for value in _cfg_values(body):
+                    for ln in value.splitlines():
                         n = _req_name(ln)
                         if n and not ln.strip().startswith("#"):
                             names.append(_py_norm(n))

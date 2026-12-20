@@ -71,6 +71,7 @@ def check_resolved(host: str):
         infos = socket.getaddrinfo(host, 443, proto=socket.IPPROTO_TCP)
     except OSError:
         return  # unresolvable: git will fail with a network error
+    ips = []
     for info in infos:
         try:
             ip = ipaddress.ip_address(info[4][0].split("%")[0])
@@ -78,6 +79,23 @@ def check_resolved(host: str):
             continue
         if not ip.is_global:
             raise UsageError(f"{host} resolves to a private or loopback address; refused")
+        if ip not in ips:
+            ips.append(ip)
+    return ips
+
+
+# Network policy for every git call in this process (set by fetch()):
+# allowed transport protocols, and host:port:addr pins so git connects only to
+# the addresses check_resolved() vetted (no DNS rebinding between check and clone).
+_NET = {"protocols": "https", "resolve": []}
+
+
+def set_network_policy(allow_file=False, host=None, ips=()):
+    _NET["protocols"] = "https:file" if allow_file else "https"
+    _NET["resolve"] = []
+    if host and ips:
+        addrs = ",".join(f"[{ip}]" if ip.version == 6 else str(ip) for ip in ips)
+        _NET["resolve"] = [f"{host}:443:{addrs}"]
 
 
 def _is_git_dir(p: str) -> bool:
@@ -212,6 +230,15 @@ def git_env(lazy: bool = False) -> dict:
     })
     if not lazy:
         env["GIT_NO_LAZY_FETCH"] = "1"
+    # GIT_ALLOW_PROTOCOL overrides protocol.*.allow: only https (plus file for a
+    # local source). Redirects are never followed, so a vetted host cannot send
+    # git to another one.
+    env["GIT_ALLOW_PROTOCOL"] = _NET["protocols"]
+    cfg = [("http.followRedirects", "false")] + [("http.curloptResolve", r) for r in _NET["resolve"]]
+    env["GIT_CONFIG_COUNT"] = str(len(cfg))
+    for i, (k, v) in enumerate(cfg):
+        env[f"GIT_CONFIG_KEY_{i}"] = k
+        env[f"GIT_CONFIG_VALUE_{i}"] = v
     return env
 
 
@@ -347,12 +374,13 @@ def fetch_repo(arg, ref=None, *, home=None, timeout=None, max_mb=None,
 
     local = spec["kind"] == "local"
     if local:
+        set_network_policy(allow_file=True)
         url = Path(spec["local_path"]).as_uri()
         remote_url = _origin_url_from_config(spec["local_path"])
     else:
         url = spec["url"]
         remote_url = url
-        check_resolved(spec["host"])
+        set_network_policy(allow_file=False, host=spec["host"], ips=check_resolved(spec["host"]) or ())
         if spec["kind"] == "github" and github_api:
             _github_size_check(spec, max_mb, github_fn)
     dest = home / "repos" / spec["slug"]

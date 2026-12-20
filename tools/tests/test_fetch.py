@@ -363,3 +363,34 @@ class DataHomeTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class NetworkPolicy(unittest.TestCase):
+    def tearDown(self):
+        fetch.set_network_policy(False)
+
+    def _cfg(self, env):
+        return {env[f"GIT_CONFIG_KEY_{i}"]: env[f"GIT_CONFIG_VALUE_{i}"]
+                for i in range(int(env["GIT_CONFIG_COUNT"]))}
+
+    def test_remote_only_https_no_redirects_and_pinned_addresses(self):
+        import ipaddress
+        fetch.set_network_policy(False, "github.com",
+                                 [ipaddress.ip_address("140.82.121.3"), ipaddress.ip_address("2606:50c0::1")])
+        env = fetch.git_env()
+        self.assertEqual(env["GIT_ALLOW_PROTOCOL"], "https")
+        cfg = self._cfg(env)
+        self.assertEqual(cfg["http.followRedirects"], "false")
+        self.assertEqual(cfg["http.curloptResolve"], "github.com:443:140.82.121.3,[2606:50c0::1]")
+
+    def test_local_source_allows_file(self):
+        fetch.set_network_policy(True)
+        env = fetch.git_env()
+        self.assertEqual(env["GIT_ALLOW_PROTOCOL"], "https:file")
+        self.assertNotIn("http.curloptResolve", self._cfg(env))
+
+    def test_check_resolved_returns_vetted_addresses(self):
+        import socket
+        with mock.patch.object(socket, "getaddrinfo",
+                               return_value=[(0, 0, 0, "", ("93.184.216.34", 443))] * 2):
+            self.assertEqual([str(i) for i in fetch.check_resolved("example.com")], ["93.184.216.34"])

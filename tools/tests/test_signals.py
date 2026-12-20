@@ -596,3 +596,22 @@ class OutputShapeTests(Base):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ManifestParsingIsLinear(unittest.TestCase):
+    def test_pathological_toml_and_cfg_finish_fast(self):
+        import time
+        from kasif import signals as sg
+        toml = "[project]\n" + "dependencies = [\n" + ('"a",\n' * 20000) + "x = [\n" * 5000
+        cfg = "[options]\n" + "install_requires =\n" + ("  pkg\n" * 50000) + ("k=\n" * 50000)
+        t0 = time.monotonic()
+        list(sg._arrays(toml))
+        list(sg._cfg_values(cfg))
+        self.assertLess(time.monotonic() - t0, 2.0)
+
+    def test_arrays_and_cfg_values_still_parse(self):
+        from kasif import signals as sg
+        body = 'dependencies = [\n  "openai>=1", # c ]\n  "mcp[cli]",\n]\nname = "x"\nreq = ["a"]\n'
+        self.assertEqual(list(sg._arrays(body)), [("dependencies", ["openai>=1", "mcp[cli]"]), ("req", ["a"])])
+        vals = list(sg._cfg_values("install_requires =\n  requests\n  click\nzip_safe = False\n"))
+        self.assertEqual(vals[0].split(), ["requests", "click"])

@@ -1,6 +1,6 @@
 {
   "name": "kasif",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Explorer for open-source projects: explains what a repository does, its technologies and protocols, architecture, methods and originality as a labelled, cited report, then teaches unfamiliar concepts by conversation.",
   "author": {
     "name": "gokhandiker"
