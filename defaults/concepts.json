@@ -1,0 +1,1288 @@
+{
+ "a2a": {
+  "label": "Agent2Agent protocol (A2A)",
+  "category": "protocol",
+  "summary": "Agent2Agent protocol: an open standard for agents from different vendors to find each other through agent cards and exchange tasks.",
+  "related": [
+   "agent-card",
+   "json-rpc",
+   "mcp"
+  ]
+ },
+ "agent-card": {
+  "label": "Agent card",
+  "category": "protocol",
+  "summary": "A JSON document at a well-known URL in which an A2A agent describes its skills, endpoint and authentication.",
+  "related": [
+   "a2a"
+  ]
+ },
+ "agent-loop": {
+  "label": "Agent loop",
+  "category": "pattern",
+  "summary": "Repeatedly call the model, run the tools it asks for, feed results back, and stop when it answers or a limit is hit.",
+  "related": [
+   "tool-calling",
+   "react-pattern",
+   "context-window"
+  ]
+ },
+ "agno": {
+  "label": "Agno (Phidata)",
+  "category": "agent_framework",
+  "summary": "A Python framework for agents with memory, knowledge and tools, formerly Phidata.",
+  "related": [
+   "agent-loop",
+   "long-term-memory"
+  ]
+ },
+ "anthropic": {
+  "label": "Anthropic API",
+  "category": "llm_api",
+  "summary": "Client library and HTTP API for Claude models, with a messages interface, tool use and prompt caching.",
+  "related": [
+   "tool-calling",
+   "prompt-caching",
+   "context-window"
+  ]
+ },
+ "arize-phoenix": {
+  "label": "Arize Phoenix / OpenInference",
+  "category": "observability",
+  "summary": "An open-source tool for tracing and evaluating LLM apps, with OpenInference conventions on OpenTelemetry.",
+  "related": [
+   "tracing",
+   "opentelemetry"
+  ]
+ },
+ "autogen": {
+  "label": "AutoGen / AG2",
+  "category": "agent_framework",
+  "summary": "A Microsoft framework for conversational multi-agent systems and agent runtimes.",
+  "related": [
+   "multi-agent",
+   "agent-loop"
+  ]
+ },
+ "aws-bedrock": {
+  "label": "AWS Bedrock",
+  "category": "llm_api",
+  "summary": "AWS's managed service exposing several foundation models behind one API.",
+  "related": [
+   "model-routing"
+  ]
+ },
+ "bazel": {
+  "label": "Bazel",
+  "category": "build",
+  "summary": "A hermetic build system for large multi-language monorepos.",
+  "related": [
+   "cmake"
+  ]
+ },
+ "benchmark": {
+  "label": "Benchmark",
+  "category": "evaluation",
+  "summary": "A fixed task set with scoring used to compare models or agents.",
+  "related": [
+   "llm-as-judge",
+   "swe-bench"
+  ]
+ },
+ "bm25": {
+  "label": "BM25 keyword ranking",
+  "category": "retrieval",
+  "summary": "A classic keyword ranking function that scores documents by term frequency and rarity.",
+  "related": [
+   "hybrid-search",
+   "rag"
+  ]
+ },
+ "browser-use": {
+  "label": "Browser automation agents",
+  "category": "agent_framework",
+  "summary": "Libraries that let an agent drive a real browser to read and act on web pages.",
+  "related": [
+   "agent-loop",
+   "tool-calling"
+  ]
+ },
+ "bun": {
+  "label": "Bun",
+  "category": "language_runtime",
+  "summary": "A fast JavaScript runtime, bundler and package manager in one binary.",
+  "related": [
+   "nodejs",
+   "deno"
+  ]
+ },
+ "c4-model": {
+  "label": "C4 model",
+  "category": "architecture",
+  "summary": "A way to draw software architecture at four zoom levels: system context, containers, components and code.",
+  "related": []
+ },
+ "chain-of-thought": {
+  "label": "Chain of thought",
+  "category": "prompting",
+  "summary": "Ask the model to reason step by step before answering, which often improves hard tasks.",
+  "related": [
+   "react-pattern",
+   "prompt-engineering"
+  ]
+ },
+ "chroma": {
+  "label": "Chroma",
+  "category": "vector_store",
+  "summary": "An open-source embedding database that is easy to run in-process or as a server.",
+  "related": [
+   "vector-search",
+   "embeddings"
+  ]
+ },
+ "chunking": {
+  "label": "Chunking",
+  "category": "retrieval",
+  "summary": "Splitting documents into pieces of suitable size and boundaries before embedding and indexing.",
+  "related": [
+   "rag",
+   "embeddings",
+   "tree-sitter"
+  ]
+ },
+ "claude-agent-sdk": {
+  "label": "Claude Agent SDK",
+  "category": "agent_framework",
+  "summary": "Anthropic's SDK that embeds the Claude Code agent loop, tools and permissions in your own program.",
+  "related": [
+   "agent-loop",
+   "tool-calling",
+   "mcp"
+  ]
+ },
+ "cmake": {
+  "label": "CMake",
+  "category": "build",
+  "summary": "A cross-platform generator of build files for C and C++ projects.",
+  "related": [
+   "bazel"
+  ]
+ },
+ "cohere": {
+  "label": "Cohere API",
+  "category": "llm_api",
+  "summary": "Hosted models from Cohere, known for embeddings and reranking endpoints.",
+  "related": [
+   "embeddings",
+   "reranking"
+  ]
+ },
+ "context-window": {
+  "label": "Context window",
+  "category": "concept",
+  "summary": "The maximum number of tokens a model can read and write in one request, shared by prompt and answer.",
+  "related": [
+   "token-budget",
+   "prompt-caching",
+   "long-term-memory"
+  ]
+ },
+ "crewai": {
+  "label": "CrewAI",
+  "category": "agent_framework",
+  "summary": "A framework where role-playing agents with tasks collaborate as a crew.",
+  "related": [
+   "multi-agent",
+   "agent-loop"
+  ]
+ },
+ "deepeval": {
+  "label": "DeepEval",
+  "category": "eval",
+  "summary": "A pytest-style framework with ready-made metrics for evaluating LLM outputs.",
+  "related": [
+   "llm-as-judge",
+   "pytest"
+  ]
+ },
+ "deno": {
+  "label": "Deno",
+  "category": "language_runtime",
+  "summary": "A secure-by-default JavaScript and TypeScript runtime with built-in tooling.",
+  "related": [
+   "nodejs",
+   "bun"
+  ]
+ },
+ "django": {
+  "label": "Django",
+  "category": "ui",
+  "summary": "A batteries-included Python web framework with an ORM and admin site.",
+  "related": [
+   "python"
+  ]
+ },
+ "docker": {
+  "label": "Docker",
+  "category": "infra",
+  "summary": "Packaging an application and its dependencies as a container image described by a Dockerfile.",
+  "related": [
+   "kubernetes",
+   "docker-sandbox"
+  ]
+ },
+ "docker-sandbox": {
+  "label": "Docker container sandbox (SDK)",
+  "category": "sandbox",
+  "summary": "Using the Docker engine API to run untrusted or generated code inside containers.",
+  "related": [
+   "sandboxing",
+   "docker"
+  ]
+ },
+ "dotnet": {
+  "label": ".NET",
+  "category": "language_runtime",
+  "summary": "Microsoft's .NET platform for C# and related languages.",
+  "related": [
+   "semantic-kernel"
+  ]
+ },
+ "dspy": {
+  "label": "DSPy",
+  "category": "agent_framework",
+  "summary": "A framework that treats prompts as programs with signatures and optimises them from examples.",
+  "related": [
+   "prompt-engineering",
+   "few-shot"
+  ]
+ },
+ "e2b": {
+  "label": "E2B sandboxes",
+  "category": "sandbox",
+  "summary": "A hosted service that runs agent-generated code in isolated cloud sandboxes.",
+  "related": [
+   "sandboxing"
+  ]
+ },
+ "embeddings": {
+  "label": "Text embeddings",
+  "category": "retrieval",
+  "summary": "Vectors that place texts with similar meaning close together, used for search and clustering.",
+  "related": [
+   "vector-search",
+   "rag"
+  ]
+ },
+ "express": {
+  "label": "Express",
+  "category": "ui",
+  "summary": "The common Node.js web server framework, and its lighter alternatives such as Fastify or Hono.",
+  "related": [
+   "nodejs"
+  ]
+ },
+ "faiss": {
+  "label": "FAISS",
+  "category": "vector_store",
+  "summary": "Meta's library for fast in-memory similarity search over dense vectors.",
+  "related": [
+   "vector-search",
+   "embeddings"
+  ]
+ },
+ "fastapi": {
+  "label": "FastAPI",
+  "category": "ui",
+  "summary": "A Python web framework that builds typed HTTP APIs and OpenAPI docs from function signatures.",
+  "related": [
+   "openapi",
+   "sse"
+  ]
+ },
+ "few-shot": {
+  "label": "Few-shot prompting",
+  "category": "prompting",
+  "summary": "Include a handful of worked examples in the prompt so the model imitates the pattern.",
+  "related": [
+   "prompt-engineering"
+  ]
+ },
+ "fine-tuning": {
+  "label": "Fine-tuning",
+  "category": "training",
+  "summary": "Continue training a pretrained model on your own examples to change its behaviour or style.",
+  "related": [
+   "huggingface-transformers",
+   "quantization"
+  ]
+ },
+ "firecracker": {
+  "label": "Firecracker microVMs",
+  "category": "sandbox",
+  "summary": "A lightweight microVM monitor that gives each workload hardware-level isolation with fast startup.",
+  "related": [
+   "sandboxing"
+  ]
+ },
+ "flask": {
+  "label": "Flask",
+  "category": "ui",
+  "summary": "A minimal Python web framework for small HTTP services.",
+  "related": [
+   "fastapi"
+  ]
+ },
+ "function-calling": {
+  "label": "Function calling",
+  "category": "pattern",
+  "summary": "An API feature where functions are described with JSON schemas and the model replies with arguments for one of them.",
+  "related": [
+   "tool-calling",
+   "structured-output"
+  ]
+ },
+ "go-testing": {
+  "label": "Go testing",
+  "category": "test",
+  "summary": "Go's built-in testing package, where files ending in _test.go are run by go test.",
+  "related": [
+   "golang"
+  ]
+ },
+ "golang": {
+  "label": "Go",
+  "category": "language_runtime",
+  "summary": "A compiled language with simple concurrency, common for infrastructure and CLI tools.",
+  "related": [
+   "go-testing"
+  ]
+ },
+ "google-adk": {
+  "label": "Google Agent Development Kit",
+  "category": "agent_framework",
+  "summary": "Google's open-source toolkit for building and orchestrating multi-agent systems.",
+  "related": [
+   "multi-agent",
+   "a2a"
+  ]
+ },
+ "google-gemini": {
+  "label": "Google Gemini / Vertex AI",
+  "category": "llm_api",
+  "summary": "Google's Gemini model family reached through the Gemini API or Vertex AI SDKs.",
+  "related": [
+   "function-calling",
+   "context-window"
+  ]
+ },
+ "gradio": {
+  "label": "Gradio",
+  "category": "ui",
+  "summary": "A Python library for quick web demos of models and pipelines.",
+  "related": [
+   "streamlit"
+  ]
+ },
+ "graphql": {
+  "label": "GraphQL",
+  "category": "protocol",
+  "summary": "A query language where the client asks an API for exactly the fields it needs through a typed schema.",
+  "related": [
+   "openapi"
+  ]
+ },
+ "groq": {
+  "label": "Groq API",
+  "category": "llm_api",
+  "summary": "A hosted inference service that runs open models on custom low-latency hardware.",
+  "related": [
+   "model-routing"
+  ]
+ },
+ "grpc-protobuf": {
+  "label": "gRPC / Protocol Buffers",
+  "category": "protocol",
+  "summary": "gRPC calls typed remote procedures over HTTP/2 using Protocol Buffers as the schema and wire format.",
+  "related": [
+   "openapi",
+   "streaming"
+  ]
+ },
+ "guardrails": {
+  "label": "Guardrails",
+  "category": "safety",
+  "summary": "Checks on inputs, outputs or tool calls that block or correct unsafe or off-policy behaviour.",
+  "related": [
+   "human-in-the-loop",
+   "sandboxing"
+  ]
+ },
+ "handoff": {
+  "label": "Handoff",
+  "category": "pattern",
+  "summary": "One agent passes the conversation and control to another agent better suited to the next step.",
+  "related": [
+   "multi-agent"
+  ]
+ },
+ "haystack": {
+  "label": "Haystack",
+  "category": "agent_framework",
+  "summary": "A pipeline framework from deepset for retrieval and question-answering applications.",
+  "related": [
+   "rag",
+   "hybrid-search"
+  ]
+ },
+ "helicone": {
+  "label": "Helicone",
+  "category": "observability",
+  "summary": "A proxy and dashboard that records model requests, costs and latency.",
+  "related": [
+   "tracing",
+   "model-routing"
+  ]
+ },
+ "huggingface-transformers": {
+  "label": "Hugging Face transformers / hub",
+  "category": "llm_api",
+  "summary": "The standard Python library and hub for downloading, running and fine-tuning open models.",
+  "related": [
+   "fine-tuning",
+   "embeddings"
+  ]
+ },
+ "human-in-the-loop": {
+  "label": "Human in the loop",
+  "category": "pattern",
+  "summary": "Pause the agent at risky steps so a person can approve, edit or reject an action.",
+  "related": [
+   "guardrails",
+   "langgraph"
+  ]
+ },
+ "hybrid-search": {
+  "label": "Hybrid search",
+  "category": "retrieval",
+  "summary": "Combine keyword ranking and vector similarity, then merge the two result lists.",
+  "related": [
+   "bm25",
+   "vector-search",
+   "reranking"
+  ]
+ },
+ "inspect-ai": {
+  "label": "Inspect AI",
+  "category": "eval",
+  "summary": "The UK AI Security Institute's framework for writing and running model evaluations.",
+  "related": [
+   "benchmark",
+   "llm-as-judge"
+  ]
+ },
+ "instructor": {
+  "label": "Instructor (structured outputs)",
+  "category": "llm_api",
+  "summary": "A library that makes a model return validated, typed objects instead of free text.",
+  "related": [
+   "structured-output",
+   "function-calling"
+  ]
+ },
+ "jest": {
+  "label": "Jest",
+  "category": "test",
+  "summary": "A JavaScript test runner with built-in mocking and snapshots.",
+  "related": [
+   "vitest"
+  ]
+ },
+ "json-rpc": {
+  "label": "JSON-RPC 2.0",
+  "category": "protocol",
+  "summary": "JSON-RPC 2.0: a minimal request/response protocol that encodes method calls as JSON messages.",
+  "related": [
+   "mcp",
+   "lsp"
+  ]
+ },
+ "junit": {
+  "label": "JUnit",
+  "category": "test",
+  "summary": "The standard unit-testing framework for Java and Kotlin.",
+  "related": [
+   "jvm"
+  ]
+ },
+ "jvm": {
+  "label": "JVM (Java/Kotlin/Scala)",
+  "category": "language_runtime",
+  "summary": "The Java virtual machine ecosystem: Java, Kotlin and Scala built with Maven or Gradle.",
+  "related": [
+   "junit"
+  ]
+ },
+ "knowledge-graph": {
+  "label": "Knowledge graph",
+  "category": "retrieval",
+  "summary": "Store facts as entities and relations so questions can follow links between them.",
+  "related": [
+   "long-term-memory",
+   "rag"
+  ]
+ },
+ "kubernetes": {
+  "label": "Kubernetes",
+  "category": "infra",
+  "summary": "An orchestrator that schedules and scales containers across a cluster from declarative manifests.",
+  "related": [
+   "docker",
+   "terraform"
+  ]
+ },
+ "lancedb": {
+  "label": "LanceDB",
+  "category": "vector_store",
+  "summary": "An embedded, disk-based vector database built on the Lance columnar format.",
+  "related": [
+   "vector-search",
+   "embeddings"
+  ]
+ },
+ "langchain": {
+  "label": "LangChain",
+  "category": "agent_framework",
+  "summary": "A broad toolkit of model, prompt, retriever and tool abstractions for composing LLM applications.",
+  "related": [
+   "langgraph",
+   "rag",
+   "tool-calling"
+  ]
+ },
+ "langfuse": {
+  "label": "Langfuse",
+  "category": "observability",
+  "summary": "An open-source platform for tracing, scoring and analysing LLM application runs.",
+  "related": [
+   "tracing",
+   "opentelemetry"
+  ]
+ },
+ "langgraph": {
+  "label": "LangGraph",
+  "category": "agent_framework",
+  "summary": "A graph-based runtime for stateful, resumable agent workflows with explicit nodes and edges.",
+  "related": [
+   "agent-loop",
+   "langchain",
+   "human-in-the-loop"
+  ]
+ },
+ "langsmith": {
+  "label": "LangSmith",
+  "category": "observability",
+  "summary": "LangChain's hosted service for tracing, datasets and evaluating LLM applications.",
+  "related": [
+   "tracing",
+   "langchain"
+  ]
+ },
+ "letta": {
+  "label": "Letta / MemGPT",
+  "category": "memory",
+  "summary": "An agent runtime, formerly MemGPT, that manages its own memory tiers inside and outside the context window.",
+  "related": [
+   "long-term-memory",
+   "context-window"
+  ]
+ },
+ "litellm": {
+  "label": "LiteLLM (provider gateway)",
+  "category": "llm_api",
+  "summary": "A gateway library that exposes many model providers behind one OpenAI-style interface.",
+  "related": [
+   "model-routing",
+   "openai"
+  ]
+ },
+ "llama-cpp": {
+  "label": "llama.cpp",
+  "category": "llm_api",
+  "summary": "A C/C++ runtime that runs quantized open models on consumer hardware.",
+  "related": [
+   "quantization",
+   "ollama"
+  ]
+ },
+ "llamaindex": {
+  "label": "LlamaIndex",
+  "category": "agent_framework",
+  "summary": "A framework centred on ingesting documents, indexing them and querying them with LLMs.",
+  "related": [
+   "rag",
+   "embeddings",
+   "chunking"
+  ]
+ },
+ "llm-as-judge": {
+  "label": "LLM as judge",
+  "category": "evaluation",
+  "summary": "Use a model to grade another model's outputs against a rubric.",
+  "related": [
+   "benchmark",
+   "promptfoo"
+  ]
+ },
+ "lm-eval": {
+  "label": "lm-evaluation-harness",
+  "category": "eval",
+  "summary": "EleutherAI's harness that runs language models over a large collection of standard benchmarks.",
+  "related": [
+   "benchmark"
+  ]
+ },
+ "long-term-memory": {
+  "label": "Long-term memory",
+  "category": "memory",
+  "summary": "Persist facts or summaries outside the context window and recall them in later sessions.",
+  "related": [
+   "context-window",
+   "mem0",
+   "letta"
+  ]
+ },
+ "lsp": {
+  "label": "Language Server Protocol",
+  "category": "protocol",
+  "summary": "Language Server Protocol: a JSON-RPC standard through which editors ask language servers for completion, definitions and diagnostics.",
+  "related": [
+   "json-rpc",
+   "tree-sitter"
+  ]
+ },
+ "mastra": {
+  "label": "Mastra",
+  "category": "agent_framework",
+  "summary": "A TypeScript framework for agents, workflows, memory and evals.",
+  "related": [
+   "agent-loop",
+   "vercel-ai-sdk"
+  ]
+ },
+ "mcp": {
+  "label": "Model Context Protocol",
+  "category": "protocol",
+  "summary": "Model Context Protocol: an open JSON-RPC standard that lets AI applications discover and call external tools, resources and prompts.",
+  "related": [
+   "json-rpc",
+   "tool-calling",
+   "mcp-primitives"
+  ]
+ },
+ "mcp-primitives": {
+  "label": "MCP primitives",
+  "category": "protocol",
+  "summary": "The three things an MCP server offers: tools to call, resources to read and prompts to reuse.",
+  "related": [
+   "mcp",
+   "tool-calling"
+  ]
+ },
+ "mem0": {
+  "label": "mem0",
+  "category": "memory",
+  "summary": "A memory layer that extracts and stores facts about users so agents can recall them later.",
+  "related": [
+   "long-term-memory"
+  ]
+ },
+ "milvus": {
+  "label": "Milvus",
+  "category": "vector_store",
+  "summary": "A distributed open-source vector database built for large collections.",
+  "related": [
+   "vector-search"
+  ]
+ },
+ "mistral": {
+  "label": "Mistral AI API",
+  "category": "llm_api",
+  "summary": "Hosted and open-weight models from Mistral AI reached through its official SDK.",
+  "related": [
+   "function-calling"
+  ]
+ },
+ "modal": {
+  "label": "Modal (serverless compute)",
+  "category": "sandbox",
+  "summary": "A serverless platform that runs Python functions and sandboxes on demand in the cloud.",
+  "related": [
+   "sandboxing"
+  ]
+ },
+ "model-routing": {
+  "label": "Model routing",
+  "category": "pattern",
+  "summary": "Choose among several models per request by cost, latency or difficulty, often through a gateway.",
+  "related": [
+   "litellm",
+   "openrouter"
+  ]
+ },
+ "multi-agent": {
+  "label": "Multi-agent systems",
+  "category": "pattern",
+  "summary": "Several agents with their own roles or tools cooperate, often coordinated by an orchestrator.",
+  "related": [
+   "orchestrator-worker",
+   "handoff",
+   "a2a"
+  ]
+ },
+ "nextjs": {
+  "label": "Next.js",
+  "category": "ui",
+  "summary": "A React framework that adds routing, server rendering and API routes.",
+  "related": [
+   "react",
+   "nodejs"
+  ]
+ },
+ "nix": {
+  "label": "Nix",
+  "category": "build",
+  "summary": "A package manager and build system that makes environments reproducible from declarative files.",
+  "related": []
+ },
+ "nodejs": {
+  "label": "Node.js",
+  "category": "language_runtime",
+  "summary": "A JavaScript runtime for servers and tooling, managed with npm, pnpm or Yarn.",
+  "related": [
+   "pnpm",
+   "deno",
+   "bun"
+  ]
+ },
+ "ollama": {
+  "label": "Ollama (local models)",
+  "category": "llm_api",
+  "summary": "A local runtime that downloads and serves open-weight models behind a simple HTTP API.",
+  "related": [
+   "llama-cpp",
+   "quantization"
+  ]
+ },
+ "openai": {
+  "label": "OpenAI API",
+  "category": "llm_api",
+  "summary": "Client library and HTTP API for OpenAI models, covering chat, responses, embeddings and tool calling.",
+  "related": [
+   "function-calling",
+   "structured-output",
+   "embeddings"
+  ]
+ },
+ "openai-agents-sdk": {
+  "label": "OpenAI Agents SDK",
+  "category": "agent_framework",
+  "summary": "OpenAI's lightweight SDK with agents, handoffs, guardrails and tracing.",
+  "related": [
+   "handoff",
+   "guardrails",
+   "agent-loop"
+  ]
+ },
+ "openai-evals": {
+  "label": "OpenAI Evals",
+  "category": "eval",
+  "summary": "OpenAI's registry and framework for defining and running model evaluations.",
+  "related": [
+   "benchmark"
+  ]
+ },
+ "openapi": {
+  "label": "OpenAPI / Swagger",
+  "category": "protocol",
+  "summary": "A machine-readable description of an HTTP API, used to generate docs, clients and tool definitions.",
+  "related": [
+   "function-calling",
+   "graphql"
+  ]
+ },
+ "openrouter": {
+  "label": "OpenRouter",
+  "category": "llm_api",
+  "summary": "A hosted router that exposes many model providers behind one OpenAI-compatible endpoint.",
+  "related": [
+   "model-routing",
+   "litellm"
+  ]
+ },
+ "opentelemetry": {
+  "label": "OpenTelemetry",
+  "category": "observability",
+  "summary": "A vendor-neutral standard and SDK set for traces, metrics and logs.",
+  "related": [
+   "tracing"
+  ]
+ },
+ "orchestrator-worker": {
+  "label": "Orchestrator and workers",
+  "category": "pattern",
+  "summary": "A lead agent splits a task, delegates parts to worker agents and merges their results.",
+  "related": [
+   "multi-agent",
+   "planner-executor"
+  ]
+ },
+ "os-sandbox": {
+  "label": "OS-level sandboxing (bubblewrap, seatbelt, landlock)",
+  "category": "sandbox",
+  "summary": "Using operating-system features such as bubblewrap, Seatbelt or Landlock to confine a process.",
+  "related": [
+   "sandboxing"
+  ]
+ },
+ "outlines": {
+  "label": "Outlines / constrained decoding",
+  "category": "llm_api",
+  "summary": "Constrained decoding that forces model output to follow a grammar or schema at token level.",
+  "related": [
+   "structured-output"
+  ]
+ },
+ "pgvector": {
+  "label": "pgvector (Postgres vectors)",
+  "category": "vector_store",
+  "summary": "A PostgreSQL extension that stores embeddings and runs nearest-neighbour search in SQL.",
+  "related": [
+   "vector-search",
+   "embeddings"
+  ]
+ },
+ "pinecone": {
+  "label": "Pinecone",
+  "category": "vector_store",
+  "summary": "A managed vector database service accessed through an API.",
+  "related": [
+   "vector-search",
+   "embeddings"
+  ]
+ },
+ "planner-executor": {
+  "label": "Planner and executor",
+  "category": "pattern",
+  "summary": "One step writes a plan and another carries out its steps, revising the plan when needed.",
+  "related": [
+   "orchestrator-worker",
+   "agent-loop"
+  ]
+ },
+ "playwright": {
+  "label": "Playwright",
+  "category": "test",
+  "summary": "A browser automation library used for end-to-end tests and agent browsing.",
+  "related": [
+   "browser-use"
+  ]
+ },
+ "pnpm": {
+  "label": "pnpm",
+  "category": "build",
+  "summary": "A Node.js package manager that shares one content-addressed store across projects.",
+  "related": [
+   "nodejs"
+  ]
+ },
+ "poetry": {
+  "label": "Poetry",
+  "category": "build",
+  "summary": "A Python dependency and packaging tool driven by pyproject.toml and a lock file.",
+  "related": [
+   "uv",
+   "python"
+  ]
+ },
+ "prompt-caching": {
+  "label": "Prompt caching",
+  "category": "technique",
+  "summary": "Reuse the processed prefix of a long prompt across requests to cut cost and latency.",
+  "related": [
+   "context-window",
+   "anthropic"
+  ]
+ },
+ "prompt-engineering": {
+  "label": "Prompt engineering",
+  "category": "prompting",
+  "summary": "Designing instructions, examples and structure so a model behaves reliably.",
+  "related": [
+   "few-shot",
+   "chain-of-thought",
+   "system-prompt"
+  ]
+ },
+ "promptfoo": {
+  "label": "promptfoo",
+  "category": "eval",
+  "summary": "A CLI that runs prompts against test cases and assertions to compare models and catch regressions.",
+  "related": [
+   "llm-as-judge",
+   "benchmark"
+  ]
+ },
+ "pydantic-ai": {
+  "label": "Pydantic AI",
+  "category": "agent_framework",
+  "summary": "A typed agent framework built on Pydantic that validates tool arguments and model output.",
+  "related": [
+   "structured-output",
+   "tool-calling"
+  ]
+ },
+ "pytest": {
+  "label": "pytest",
+  "category": "test",
+  "summary": "The standard Python test runner, built on plain assert statements and fixtures.",
+  "related": [
+   "python"
+  ]
+ },
+ "python": {
+  "label": "Python",
+  "category": "language_runtime",
+  "summary": "The dominant language for AI and data work, managed with pip, uv or Poetry.",
+  "related": [
+   "uv",
+   "poetry"
+  ]
+ },
+ "qdrant": {
+  "label": "Qdrant",
+  "category": "vector_store",
+  "summary": "A vector database written in Rust with filtering and payload support.",
+  "related": [
+   "vector-search",
+   "hybrid-search"
+  ]
+ },
+ "quantization": {
+  "label": "Quantization",
+  "category": "training",
+  "summary": "Store model weights in fewer bits to cut memory and speed up inference at some quality cost.",
+  "related": [
+   "llama-cpp",
+   "vllm"
+  ]
+ },
+ "rag": {
+  "label": "Retrieval-augmented generation",
+  "category": "retrieval",
+  "summary": "Fetch relevant documents first and put them into the prompt so the model answers from them.",
+  "related": [
+   "embeddings",
+   "vector-search",
+   "chunking",
+   "reranking"
+  ]
+ },
+ "ragas": {
+  "label": "Ragas",
+  "category": "eval",
+  "summary": "A library of metrics for evaluating retrieval-augmented generation pipelines.",
+  "related": [
+   "rag",
+   "llm-as-judge"
+  ]
+ },
+ "react": {
+  "label": "React",
+  "category": "ui",
+  "summary": "A JavaScript library for building user interfaces from components.",
+  "related": [
+   "nextjs"
+  ]
+ },
+ "react-pattern": {
+  "label": "ReAct pattern",
+  "category": "pattern",
+  "summary": "Interleave reasoning text with tool actions and observations until the task is solved.",
+  "related": [
+   "agent-loop",
+   "chain-of-thought"
+  ]
+ },
+ "rerankers": {
+  "label": "Rerankers (cross-encoder reranking)",
+  "category": "retrieval",
+  "summary": "Models that re-score a short list of retrieved passages against the query to improve the final order.",
+  "related": [
+   "reranking",
+   "rag"
+  ]
+ },
+ "reranking": {
+  "label": "Reranking",
+  "category": "retrieval",
+  "summary": "Reorder an initial list of search hits with a stronger model to put the most relevant first.",
+  "related": [
+   "rag",
+   "hybrid-search",
+   "rerankers"
+  ]
+ },
+ "rust": {
+  "label": "Rust",
+  "category": "language_runtime",
+  "summary": "A systems language with memory safety without garbage collection, used for fast tools and servers.",
+  "related": []
+ },
+ "sandboxing": {
+  "label": "Sandboxing",
+  "category": "safety",
+  "summary": "Run untrusted or generated code in an isolated environment with limited files, network and privileges.",
+  "related": [
+   "guardrails",
+   "e2b",
+   "docker-sandbox"
+  ]
+ },
+ "semantic-kernel": {
+  "label": "Semantic Kernel",
+  "category": "agent_framework",
+  "summary": "Microsoft's SDK for adding plugins, planners and memory to applications in C#, Python and Java.",
+  "related": [
+   "function-calling",
+   "agent-loop"
+  ]
+ },
+ "smolagents": {
+  "label": "smolagents",
+  "category": "agent_framework",
+  "summary": "A small Hugging Face library whose agents write and run Python code as their actions.",
+  "related": [
+   "agent-loop",
+   "sandboxing"
+  ]
+ },
+ "sqlite-vec": {
+  "label": "sqlite-vec / sqlite-vss",
+  "category": "vector_store",
+  "summary": "An SQLite extension that adds vector columns and nearest-neighbour queries to a local database file.",
+  "related": [
+   "vector-search"
+  ]
+ },
+ "sse": {
+  "label": "Server-Sent Events",
+  "category": "transport",
+  "summary": "Server-Sent Events: a one-way stream of text events from server to client over plain HTTP.",
+  "related": [
+   "websocket",
+   "streaming"
+  ]
+ },
+ "strands-agents": {
+  "label": "Strands Agents",
+  "category": "agent_framework",
+  "summary": "An AWS open-source SDK for model-driven agents with built-in tool and MCP support.",
+  "related": [
+   "agent-loop",
+   "mcp"
+  ]
+ },
+ "streaming": {
+  "label": "Streaming",
+  "category": "technique",
+  "summary": "Send model output to the client token by token as it is generated instead of waiting for the end.",
+  "related": [
+   "sse",
+   "websocket"
+  ]
+ },
+ "streamlit": {
+  "label": "Streamlit",
+  "category": "ui",
+  "summary": "A Python library that turns scripts into interactive web apps.",
+  "related": [
+   "gradio"
+  ]
+ },
+ "structured-output": {
+  "label": "Structured output",
+  "category": "pattern",
+  "summary": "Make a model return JSON that conforms to a schema, using constrained decoding or validation and retry.",
+  "related": [
+   "function-calling",
+   "instructor",
+   "outlines"
+  ]
+ },
+ "swe-bench": {
+  "label": "SWE-bench",
+  "category": "eval",
+  "summary": "A benchmark that scores agents on resolving real GitHub issues in open-source Python repositories.",
+  "related": [
+   "benchmark",
+   "agent-loop"
+  ]
+ },
+ "system-prompt": {
+  "label": "System prompt",
+  "category": "prompting",
+  "summary": "Standing instructions placed first in the conversation that set a model's role, rules and style.",
+  "related": [
+   "prompt-engineering",
+   "context-window"
+  ]
+ },
+ "terraform": {
+  "label": "Terraform",
+  "category": "infra",
+  "summary": "Infrastructure as code: declare cloud resources in files and let the tool create and update them.",
+  "related": [
+   "kubernetes"
+  ]
+ },
+ "textual": {
+  "label": "Textual (terminal UI)",
+  "category": "ui",
+  "summary": "Libraries for building terminal user interfaces, such as Textual, Ink or Bubble Tea.",
+  "related": []
+ },
+ "token-budget": {
+  "label": "Token budget",
+  "category": "concept",
+  "summary": "A limit on tokens spent per request or task, managed by trimming, summarising or compacting context.",
+  "related": [
+   "context-window",
+   "prompt-caching"
+  ]
+ },
+ "tool-calling": {
+  "label": "Tool calling",
+  "category": "pattern",
+  "summary": "The model returns a structured request to run a named tool, and the program executes it and returns the result.",
+  "related": [
+   "function-calling",
+   "agent-loop",
+   "mcp"
+  ]
+ },
+ "tracing": {
+  "label": "Tracing",
+  "category": "observability",
+  "summary": "Record each model call, tool call and step of a run as spans so it can be inspected later.",
+  "related": [
+   "opentelemetry",
+   "langfuse"
+  ]
+ },
+ "tree-sitter": {
+  "label": "tree-sitter parsing",
+  "category": "retrieval",
+  "summary": "An incremental parser that builds concrete syntax trees for many languages, used to split and navigate code.",
+  "related": [
+   "chunking",
+   "lsp"
+  ]
+ },
+ "turborepo": {
+  "label": "Turborepo",
+  "category": "build",
+  "summary": "A build orchestrator for JavaScript monorepos that caches task results.",
+  "related": [
+   "pnpm"
+  ]
+ },
+ "uv": {
+  "label": "uv",
+  "category": "build",
+  "summary": "A fast Python package and project manager with a lock file.",
+  "related": [
+   "poetry",
+   "python"
+  ]
+ },
+ "vector-search": {
+  "label": "Vector search",
+  "category": "retrieval",
+  "summary": "Find the stored items whose embeddings are nearest to the query embedding.",
+  "related": [
+   "embeddings",
+   "rag"
+  ]
+ },
+ "vercel-ai-sdk": {
+  "label": "Vercel AI SDK",
+  "category": "agent_framework",
+  "summary": "A TypeScript toolkit for streaming model output, tool calls and agent loops in web apps.",
+  "related": [
+   "streaming",
+   "tool-calling"
+  ]
+ },
+ "vite": {
+  "label": "Vite",
+  "category": "build",
+  "summary": "A fast front-end build tool and dev server based on native ES modules.",
+  "related": [
+   "react"
+  ]
+ },
+ "vitest": {
+  "label": "Vitest",
+  "category": "test",
+  "summary": "A Vite-native test runner with a Jest-compatible API.",
+  "related": [
+   "jest",
+   "vite"
+  ]
+ },
+ "vllm": {
+  "label": "vLLM (inference server)",
+  "category": "llm_api",
+  "summary": "A high-throughput inference server for open models using paged attention and continuous batching.",
+  "related": [
+   "quantization",
+   "openai"
+  ]
+ },
+ "wasm-pyodide": {
+  "label": "WebAssembly / Pyodide sandbox",
+  "category": "sandbox",
+  "summary": "Running code inside a WebAssembly runtime, such as Python through Pyodide, for portable isolation.",
+  "related": [
+   "sandboxing"
+  ]
+ },
+ "weaviate": {
+  "label": "Weaviate",
+  "category": "vector_store",
+  "summary": "An open-source vector database with built-in hybrid search and modules.",
+  "related": [
+   "vector-search",
+   "hybrid-search"
+  ]
+ },
+ "websocket": {
+  "label": "WebSocket",
+  "category": "transport",
+  "summary": "A persistent two-way connection between client and server over a single upgraded HTTP connection.",
+  "related": [
+   "sse",
+   "streaming"
+  ]
+ },
+ "zep": {
+  "label": "Zep / Graphiti",
+  "category": "memory",
+  "summary": "A memory service that builds a temporal knowledge graph from conversations, with the Graphiti library.",
+  "related": [
+   "long-term-memory",
+   "knowledge-graph"
+  ]
+ }
+}

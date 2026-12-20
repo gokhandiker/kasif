@@ -1,0 +1,14 @@
+{
+  "name": "kasif",
+  "owner": {
+    "name": "gokhandiker"
+  },
+  "description": "Marketplace for the kasif plugin",
+  "plugins": [
+    {
+      "name": "kasif",
+      "source": "./",
+      "description": "Explains an open-source project (purpose, technologies, architecture, methods, originality) and teaches its concepts by conversation"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+#!/usr/bin/env python3
+"""kaşif CLI on PATH while the plugin is enabled."""
+import os
+import runpy
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.realpath(__file__)))
+sys.argv[0] = os.path.join(ROOT, "tools", "kasif.py")
+runpy.run_path(sys.argv[0], run_name="__main__")

@@ -1,0 +1,12 @@
+{
+  "name": "kasif",
+  "version": "0.1.0",
+  "description": "Explorer for open-source projects: explains what a repository does, its technologies and protocols, architecture, methods and originality as a labelled, cited report, then teaches unfamiliar concepts by conversation.",
+  "author": {
+    "name": "gokhandiker"
+  },
+  "homepage": "https://github.com/gokhandiker/kasif",
+  "repository": "https://github.com/gokhandiker/kasif",
+  "license": "MIT",
+  "keywords": ["repository-analysis", "architecture", "ai-agents", "learning", "developer-tools", "report"]
+}

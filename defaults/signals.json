@@ -1,0 +1,2139 @@
+[
+ {
+  "id": "agno",
+  "category": "agent_framework",
+  "label": "Agno (Phidata)",
+  "deps": [
+   "agno",
+   "phidata"
+  ],
+  "imports": [
+   "^\\s*(?:from\\s+agno(?:\\.[\\w.]+)?\\s+import\\b|import\\s+agno(?:\\.[\\w.]+)?\\b)",
+   "^\\s*(?:from\\s+phi(?:\\.[\\w.]+)?\\s+import\\b|import\\s+phi(?:\\.[\\w.]+)?\\b)"
+  ],
+  "hints": [
+   "agno",
+   "phi"
+  ]
+ },
+ {
+  "id": "autogen",
+  "category": "agent_framework",
+  "label": "AutoGen / AG2",
+  "deps": [
+   "autogen",
+   "pyautogen",
+   "ag2",
+   "autogen-agentchat",
+   "autogen-core",
+   "autogen-ext",
+   "autogen-studio"
+  ],
+  "imports": [
+   "^\\s*(?:from\\s+autogen(?:_[a-z_]+)?(?:\\.[\\w.]+)?\\s+import\\b|import\\s+autogen(?:_[a-z_]+)?(?:\\.[\\w.]+)?\\b)",
+   "^\\s*(?:from\\s+ag2(?:\\.[\\w.]+)?\\s+import\\b|import\\s+ag2(?:\\.[\\w.]+)?\\b)"
+  ],
+  "hints": [
+   "ag2",
+   "autogen"
+  ]
+ },
+ {
+  "id": "browser-use",
+  "category": "agent_framework",
+  "label": "Browser automation agents",
+  "deps": [
+   "browser-use",
+   "@browserbasehq/stagehand",
+   "stagehand",
+   "playwright-mcp",
+   "@playwright/mcp"
+  ],
+  "imports": [
+   "^\\s*(?:from\\s+browser_use(?:\\.[\\w.]+)?\\s+import\\b|import\\s+browser_use(?:\\.[\\w.]+)?\\b)",
+   "(?:\\bfrom\\s+|\\brequire\\(\\s*|\\bimport\\(\\s*|^\\s*import\\s+)['\\\"]@browserbasehq/stagehand(?:/[^'\\\"\\s]*)?['\\\"]"
+  ],
+  "hints": [
+   "@browserbasehq/stagehand",
+   "browser_use"
+  ]
+ },
+ {
+  "id": "claude-agent-sdk",
+  "category": "agent_framework",
+  "label": "Claude Agent SDK",
+  "deps": [
+   "claude-agent-sdk",
+   "claude-code-sdk",
+   "@anthropic-ai/claude-agent-sdk",
+   "@anthropic-ai/claude-code"
+  ],
+  "imports": [
+   "^\\s*(?:from\\s+claude_agent_sdk(?:\\.[\\w.]+)?\\s+import\\b|import\\s+claude_agent_sdk(?:\\.[\\w.]+)?\\b)",
+   "^\\s*(?:from\\s+claude_code_sdk(?:\\.[\\w.]+)?\\s+import\\b|import\\s+claude_code_sdk(?:\\.[\\w.]+)?\\b)",
+   "(?:\\bfrom\\s+|\\brequire\\(\\s*|\\bimport\\(\\s*|^\\s*import\\s+)['\\\"]@anthropic\\-ai/claude\\-agent\\-sdk(?:/[^'\\\"\\s]*)?['\\\"]",
+   "(?:\\bfrom\\s+|\\brequire\\(\\s*|\\bimport\\(\\s*|^\\s*import\\s+)['\\\"]@anthropic\\-ai/claude\\-code(?:/[^'\\\"\\s]*)?['\\\"]"
+  ],
+  "hints": [
+   "@anthropic-ai/claude-agent-sdk",
+   "@anthropic-ai/claude-code",
+   "claude_agent_sdk",
+   "claude_code_sdk"
+  ]
+ },
+ {
+  "id": "crewai",
+  "category": "agent_framework",
+  "label": "CrewAI",
+  "deps": [
+   "crewai",
+   "crewai-tools"
+  ],
+  "imports": [
+   "^\\s*(?:from\\s+crewai(?:\\.[\\w.]+)?\\s+import\\b|import\\s+crewai(?:\\.[\\w.]+)?\\b)"
+  ],
+  "hints": [
+   "crewai"
+  ]
+ },
+ {
+  "id": "dspy",
+  "category": "agent_framework",
+  "label": "DSPy",
+  "deps": [
+   "dspy",
+   "dspy-ai"
+  ],
+  "imports": [
+   "^\\s*(?:from\\s+dspy(?:\\.[\\w.]+)?\\s+import\\b|import\\s+dspy(?:\\.[\\w.]+)?\\b)"
+  ],
+  "hints": [
+   "dspy"
+  ]
+ },
+ {
+  "id": "google-adk",
+  "category": "agent_framework",
+  "label": "Google Agent Development Kit",
+  "deps": [
+   "google-adk",
+   "@google/adk"
+  ],
+  "imports": [
+   "^\\s*from\\s+google\\.adk(?:\\.[\\w.]+)?\\s+import\\b",
+   "(?:\\bfrom\\s+|\\brequire\\(\\s*|\\bimport\\(\\s*|^\\s*import\\s+)['\\\"]@google/adk(?:/[^'\\\"\\s]*)?['\\\"]"
+  ],
+  "hints": [
+   "@google/adk",
+   "google.adk"
+  ]
+ },
+ {
+  "id": "haystack",
+  "category": "agent_framework",
+  "label": "Haystack",
+  "deps": [
+   "haystack-ai",
+   "farm-haystack",
+   "haystack-experimental"
+  ],
+  "imports": [
+   "^\\s*(?:from\\s+haystack(?:\\.[\\w.]+)?\\s+import\\b|import\\s+haystack(?:\\.[\\w.]+)?\\b)",
+   "^\\s*(?:from\\s+haystack_integrations(?:\\.[\\w.]+)?\\s+import\\b|import\\s+haystack_integrations(?:\\.[\\w.]+)?\\b)"
+  ],
+  "hints": [
+   "haystack",
+   "haystack_integrations"
+  ]
+ },
+ {
+  "id": "langchain",
+  "category": "agent_framework",
+  "label": "LangChain",
+  "deps": [
+   "langchain",
+   "langchain-*",
+   "@langchain/*"
+  ],
+  "deps_exclude": [
+   "langgraph*",
+   "langchain-mcp-adapters",
+   "@langchain/langgraph*",
+   "@langchain/mcp-adapters"
+  ],
+  "imports": [
+   "^\\s*(?:from\\s+langchain(?:_[a-z_]+)?(?:\\.[\\w.]+)?\\s+import\\b|import\\s+langchain(?:_[a-z_]+)?(?:\\.[\\w.]+)?\\b)",
+   "(?:\\bfrom\\s+|\\brequire\\(\\s*|\\bimport\\(\\s*|^\\s*import\\s+)['\\\"]langchain(?:/[^'\\\"\\s]*)?['\\\"]",
+   "(?:\\bfrom\\s+|\\brequire\\(\\s*|\\bimport\\(\\s*|^\\s*import\\s+)['\\\"]@langchain/core(?:/[^'\\\"\\s]*)?['\\\"]",
+   "(?:\\bfrom\\s+|\\brequire\\(\\s*|\\bimport\\(\\s*|^\\s*import\\s+)['\\\"]@langchain/community(?:/[^'\\\"\\s]*)?['\\\"]",
+   "(?:\\bfrom\\s+|\\brequire\\(\\s*|\\bimport\\(\\s*|^\\s*import\\s+)['\\\"]@langchain/openai(?:/[^'\\\"\\s]*)?['\\\"]",
+   "(?:\\bfrom\\s+|\\brequire\\(\\s*|\\bimport\\(\\s*|^\\s*import\\s+)['\\\"]@langchain/anthropic(?:/[^'\\\"\\s]*)?['\\\"]"
+  ],
+  "hints": [
+   "@langchain/anthropic",
+   "@langchain/community",
+   "@langchain/core",
+   "@langchain/openai",
+   "langchain"
+  ]
+ },
+ {
+  "id": "langgraph",
+  "category": "agent_framework",
+  "label": "LangGraph",
+  "deps": [
+   "langgraph",
+   "langgraph-*",
+   "@langchain/langgraph*"
+  ],
+  "imports": [
+   "^\\s*(?:from\\s+langgraph(?:_[a-z_]+)?(?:\\.[\\w.]+)?\\s+import\\b|import\\s+langgraph(?:_[a-z_]+)?(?:\\.[\\w.]+)?\\b)",
+   "(?:\\bfrom\\s+|\\brequire\\(\\s*|\\bimport\\(\\s*|^\\s*import\\s+)['\\\"]@langchain/langgraph(?:/[^'\\\"\\s]*)?['\\\"]"
+  ],
+  "hints": [
+   "@langchain/langgraph",
+   "langgraph"
+  ]
+ },
+ {
+  "id": "llamaindex",
+  "category": "agent_framework",
+  "label": "LlamaIndex",
+  "deps": [
+   "llama-index",
+   "llama-index-*",
+   "llamaindex",
+   "@llamaindex/*",
+   "llama-index-core"
+  ],
+  "imports": [
+   "^\\s*(?:from\\s+llama_index(?:\\.[\\w.]+)?\\s+import\\b|import\\s+llama_index(?:\\.[\\w.]+)?\\b)",
+   "(?:\\bfrom\\s+|\\brequire\\(\\s*|\\bimport\\(\\s*|^\\s*import\\s+)['\\\"]llamaindex(?:/[^'\\\"\\s]*)?['\\\"]",
+   "(?:\\bfrom\\s+|\\brequire\\(\\s*|\\bimport\\(\\s*|^\\s*import\\s+)['\\\"]@llamaindex/core(?:/[^'\\\"\\s]*)?['\\\"]"
+  ],
+  "hints": [
+   "@llamaindex/core",
+   "llama_index",
+   "llamaindex"
+  ]
+ },
+ {
+  "id": "mastra",
+  "category": "agent_framework",
+  "label": "Mastra",
+  "deps": [
+   "mastra",
+   "@mastra/*"
+  ],
+  "imports": [
+   "(?:\\bfrom\\s+|\\brequire\\(\\s*|\\bimport\\(\\s*|^\\s*import\\s+)['\\\"]@mastra/core(?:/[^'\\\"\\s]*)?['\\\"]"
+  ],
+  "hints": [
+   "@mastra/core"
+  ]
+ },
+ {
+  "id": "openai-agents-sdk",
+  "category": "agent_framework",
+  "label": "OpenAI Agents SDK",
+  "deps": [
+   "openai-agents",
+   "@openai/agents",
+   "@openai/agents-*"
+  ],
+  "imports": [
+   "^\\s*(?:from\\s+agents(?:\\.[\\w.]+)?\\s+import\\b[^\\n]*\\b(?:Agent|Runner|function_tool|handoff)\\b|from\\s+agents\\s+import\\s*\\()",
+   "(?:\\bfrom\\s+|\\brequire\\(\\s*|\\bimport\\(\\s*|^\\s*import\\s+)['\\\"]@openai/agents(?:/[^'\\\"\\s]*)?['\\\"]"
+  ],
+  "hints": [
+   "@openai/agents",
+   "agents"
+  ]
+ },
+ {
+  "id": "pydantic-ai",
+  "category": "agent_framework",
+  "label": "Pydantic AI",
+  "deps": [
+   "pydantic-ai",
+   "pydantic-ai-slim",
+   "pydantic-graph"
+  ],
+  "imports": [
+   "^\\s*(?:from\\s+pydantic_ai(?:\\.[\\w.]+)?\\s+import\\b|import\\s+pydantic_ai(?:\\.[\\w.]+)?\\b)",
+   "^\\s*(?:from\\s+pydantic_graph(?:\\.[\\w.]+)?\\s+import\\b|import\\s+pydantic_graph(?:\\.[\\w.]+)?\\b)"
+  ],
+  "hints": [
+   "pydantic_ai",
+   "pydantic_graph"
+  ]
+ },
+ {
+  "id": "semantic-kernel",
+  "category": "agent_framework",
+  "label": "Semantic Kernel",
+  "deps": [
+   "semantic-kernel",
+   "Microsoft.SemanticKernel*",
+   "com.microsoft.semantic-kernel:*"
+  ],
+  "imports": [
+   "^\\s*(?:from\\s+semantic_kernel(?:\\.[\\w.]+)?\\s+import\\b|import\\s+semantic_kernel(?:\\.[\\w.]+)?\\b)",
+   "^\\s*using\\s+Microsoft\\.SemanticKernel\\b",
+   "import\\s+com\\.microsoft\\.semantickernel\\b"
+  ],
+  "hints": [
+   "semantic_kernel",
+   "semantickernel"
+  ]
+ },
+ {
+  "id": "smolagents",
+  "category": "agent_framework",
+  "label": "smolagents",
+  "deps": [
+   "smolagents"
+  ],
+  "imports": [
+   "^\\s*(?:from\\s+smolagents(?:\\.[\\w.]+)?\\s+import\\b|import\\s+smolagents(?:\\.[\\w.]+)?\\b)"
+  ],
+  "hints": [
+   "smolagents"
+  ]
+ },
+ {
+  "id": "strands-agents",
+  "category": "agent_framework",
+  "label": "Strands Agents",
+  "deps": [
+   "strands-agents",
+   "strands-agents-tools"
+  ],
+  "imports": [
+   "^\\s*(?:from\\s+strands(?:\\.[\\w.]+)?\\s+import\\b|import\\s+strands(?:\\.[\\w.]+)?\\b)"
+  ],
+  "hints": [
+   "strands"
+  ]
+ },
+ {
+  "id": "vercel-ai-sdk",
+  "category": "agent_framework",
+  "label": "Vercel AI SDK",
+  "deps": [
+   "ai",
+   "@ai-sdk/*"
+  ],
+  "imports": [
+   "(?:\\bfrom\\s+|\\brequire\\(\\s*|\\bimport\\(\\s*|^\\s*import\\s+)['\\\"]ai(?:/[^'\\\"\\s]*)?['\\\"]",
+   "(?:\\bfrom\\s+|\\brequire\\(\\s*|\\bimport\\(\\s*|^\\s*import\\s+)['\\\"]@ai\\-sdk/openai(?:/[^'\\\"\\s]*)?['\\\"]",
+   "(?:\\bfrom\\s+|\\brequire\\(\\s*|\\bimport\\(\\s*|^\\s*import\\s+)['\\\"]@ai\\-sdk/anthropic(?:/[^'\\\"\\s]*)?['\\\"]",
+   "(?:\\bfrom\\s+|\\brequire\\(\\s*|\\bimport\\(\\s*|^\\s*import\\s+)['\\\"]@ai\\-sdk/react(?:/[^'\\\"\\s]*)?['\\\"]"
+  ],
+  "hints": [
+   "@ai-sdk/anthropic",
+   "@ai-sdk/openai",
+   "@ai-sdk/react",
+   "ai"
+  ]
+ },
+ {
+  "id": "bazel",
+  "category": "build",
+  "label": "Bazel",
+  "files": [
+   "**/MODULE.bazel",
+   "**/WORKSPACE",
+   "**/BUILD.bazel"
+  ]
+ },
+ {
+  "id": "cmake",
+  "category": "build",
+  "label": "CMake",
+  "files": [
+   "**/CMakeLists.txt"
+  ]
+ },
+ {
+  "id": "nix",
+  "category": "build",
+  "label": "Nix",
+  "files": [
+   "**/flake.nix",
+   "**/shell.nix",
+   "**/default.nix"
+  ]
+ },
+ {
+  "id": "pnpm",
+  "category": "build",
+  "label": "pnpm",
+  "files": [
+   "**/pnpm-lock.yaml",
+   "**/pnpm-workspace.yaml"
+  ]
+ },
+ {
+  "id": "poetry",
+  "category": "build",
+  "label": "Poetry",
+  "text": [
+   "^\\[tool\\.poetry\\]"
+  ],
+  "files": [
+   "**/poetry.lock"
+  ],
+  "hints": [
+   "tool.poetry"
+  ]
+ },
+ {
+  "id": "turborepo",
+  "category": "build",
+  "label": "Turborepo",
+  "deps": [
+   "turbo"
+  ],
+  "files": [
+   "**/turbo.json"
+  ]
+ },
+ {
+  "id": "uv",
+  "category": "build",
+  "label": "uv",
+  "deps": [
+   "uv"
+  ],
+  "files": [
+   "**/uv.lock"
+  ]
+ },
+ {
+  "id": "vite",
+  "category": "build",
+  "label": "Vite",
+  "deps": [
+   "vite"
+  ],
+  "files": [
+   "**/vite.config.*"
+  ]
+ },
+ {
+  "id": "deepeval",
+  "category": "eval",
+  "label": "DeepEval",
+  "deps": [
+   "deepeval"
+  ],
+  "imports": [
+   "^\\s*(?:from\\s+deepeval(?:\\.[\\w.]+)?\\s+import\\b|import\\s+deepeval(?:\\.[\\w.]+)?\\b)"
+  ],
+  "hints": [
+   "deepeval"
+  ]
+ },
+ {
+  "id": "inspect-ai",
+  "category": "eval",
+  "label": "Inspect AI",
+  "deps": [
+   "inspect-ai",
+   "inspect-evals"
+  ],
+  "imports": [
+   "^\\s*(?:from\\s+inspect_ai(?:\\.[\\w.]+)?\\s+import\\b|import\\s+inspect_ai(?:\\.[\\w.]+)?\\b)",
+   "^\\s*(?:from\\s+inspect_evals(?:\\.[\\w.]+)?\\s+import\\b|import\\s+inspect_evals(?:\\.[\\w.]+)?\\b)"
+  ],
+  "hints": [
+   "inspect_ai",
+   "inspect_evals"
+  ]
+ },
+ {
+  "id": "lm-eval",
+  "category": "eval",
+  "label": "lm-evaluation-harness",
+  "deps": [
+   "lm-eval",
+   "lm_eval",
+   "lighteval",
+   "opencompass"
+  ],
+  "imports": [
+   "^\\s*(?:from\\s+lm_eval(?:\\.[\\w.]+)?\\s+import\\b|import\\s+lm_eval(?:\\.[\\w.]+)?\\b)",
+   "^\\s*(?:from\\s+lighteval(?:\\.[\\w.]+)?\\s+import\\b|import\\s+lighteval(?:\\.[\\w.]+)?\\b)"
+  ],
+  "hints": [
+   "lighteval",
+   "lm_eval"
+  ]
+ },
+ {
+  "id": "openai-evals",
+  "category": "eval",
+  "label": "OpenAI Evals",
+  "deps": [
+   "openai-evals",
+   "github.com/openai/evals*"
+  ],
+  "imports": [
+   "^\\s*(?:import|from)\\s+evals(?:\\.[\\w.]+)?\\b"
+  ],
+  "files": [
+   "**/evals/registry/**"
+  ],
+  "hints": [
+   "evals"
+  ]
+ },
+ {
+  "id": "promptfoo",
+  "category": "eval",
+  "label": "promptfoo",
+  "deps": [
+   "promptfoo"
+  ],
+  "imports": [
+   "(?:\\bfrom\\s+|\\brequire\\(\\s*|\\bimport\\(\\s*|^\\s*import\\s+)['\\\"]promptfoo(?:/[^'\\\"\\s]*)?['\\\"]"
+  ],
+  "files": [
+   "**/promptfooconfig.y*ml",
+   "**/promptfooconfig.json",
+   "**/promptfoo*.config.*"
+  ],
+  "hints": [
+   "promptfoo"
+  ]
+ },
+ {
+  "id": "ragas",
+  "category": "eval",
+  "label": "Ragas",
+  "deps": [
+   "ragas"
+  ],
+  "imports": [
+   "^\\s*(?:from\\s+ragas(?:\\.[\\w.]+)?\\s+import\\b|import\\s+ragas(?:\\.[\\w.]+)?\\b)"
+  ],
+  "hints": [
+   "ragas"
+  ]
+ },
+ {
+  "id": "swe-bench",
+  "category": "eval",
+  "label": "SWE-bench",
+  "deps": [
+   "swebench",
+   "swe-bench",
+   "sweagent",
+   "swe-agent",
+   "swe-rex"
+  ],
+  "imports": [
+   "^\\s*(?:from\\s+swebench(?:\\.[\\w.]+)?\\s+import\\b|import\\s+swebench(?:\\.[\\w.]+)?\\b)",
+   "^\\s*(?:from\\s+sweagent(?:\\.[\\w.]+)?\\s+import\\b|import\\s+sweagent(?:\\.[\\w.]+)?\\b)"
+  ],
+  "text": [
+   "SWE[-_ ]?bench"
+  ],
+  "hints": [
+   "swe",
+   "sweagent",
+   "swebench"
+  ],
+  "where": [
+   "src",
+   "config",
+   "test"
+  ]
+ },
+ {
+  "id": "docker",
+  "category": "infra",
+  "label": "Docker",
+  "files": [
+   "**/Dockerfile",
+   "**/Dockerfile.*",
+   "**/*.dockerfile",
+   "**/docker-compose*.y*ml",
+   "**/compose.y*ml"
+  ]
+ },
+ {
+  "id": "kubernetes",
+  "category": "infra",
+  "label": "Kubernetes",
+  "deps": [
+   "kubernetes",
+   "@kubernetes/client-node",
+   "k8s.io/*",
+   "kube",
+   "kube-rs",
+   "kubernetes-asyncio"
+  ],
+  "text": [
+   "^kind:\\s*(?:Deployment|StatefulSet|DaemonSet|Ingress|CronJob)\\b"
+  ],
+  "files": [
+   "**/Chart.yaml",
+   "**/kustomization.y*ml",
+   "**/k8s/**/*.y*ml",
+   "**/kubernetes/**/*.y*ml"
+  ],
+  "hints": [
+   "kind:"
+  ]
+ },
+ {
+  "id": "terraform",
+  "category": "infra",
+  "label": "Terraform",
+  "files": [
+   "**/*.tf",
+   "**/*.tfvars",
+   "**/.terraform.lock.hcl"
+  ]
+ },
+ {
+  "id": "bun",
+  "category": "language_runtime",
+  "label": "Bun",
+  "files": [
+   "**/bunfig.toml",
+   "**/bun.lockb",
+   "**/bun.lock"
+  ]
+ },
+ {
+  "id": "deno",
+  "category": "language_runtime",
+  "label": "Deno",
+  "files": [
+   "**/deno.json",
+   "**/deno.jsonc",
+   "**/deno.lock"
+  ]
+ },
+ {
+  "id": "dotnet",
+  "category": "language_runtime",
+  "label": ".NET",
+  "files": [
+   "**/*.csproj",
+   "**/*.sln"
+  ]
+ },
+ {
+  "id": "golang",
+  "category": "language_runtime",
+  "label": "Go",
+  "files": [
+   "**/go.mod"
+  ]
+ },
+ {
+  "id": "jvm",
+  "category": "language_runtime",
+  "label": "JVM (Java/Kotlin/Scala)",
+  "files": [
+   "**/pom.xml",
+   "**/build.gradle",
+   "**/build.gradle.kts"
+  ]
+ },
+ {
+  "id": "nodejs",
+  "category": "language_runtime",
+  "label": "Node.js",
+  "files": [
+   "**/package.json",
+   "**/.nvmrc",
+   "**/.node-version"
+  ]
+ },
+ {
+  "id": "python",
+  "category": "language_runtime",
+  "label": "Python",
+  "files": [
+   "**/pyproject.toml",
+   "**/setup.py",
+   "**/requirements*.txt",
+   "**/Pipfile"
+  ]
+ },
+ {
+  "id": "rust",
+  "category": "language_runtime",
+  "label": "Rust",
+  "files": [
+   "**/Cargo.toml"
+  ]
+ },
+ {
+  "id": "anthropic",
+  "category": "llm_api",
+  "label": "Anthropic API",
+  "deps": [
+   "anthropic",
+   "@anthropic-ai/sdk",
+   "@anthropic-ai/bedrock-sdk",
+   "@anthropic-ai/vertex-sdk",
+   "github.com/anthropics/anthropic-sdk-go*",
+   "com.anthropic:*",
+   "anthropic-sdk-*"
+  ],
+  "imports": [
+   "^\\s*(?:from\\s+anthropic(?:\\.[\\w.]+)?\\s+import\\b|import\\s+anthropic(?:\\.[\\w.]+)?\\b)",
+   "(?:\\bfrom\\s+|\\brequire\\(\\s*|\\bimport\\(\\s*|^\\s*import\\s+)['\\\"]@anthropic\\-ai/sdk(?:/[^'\\\"\\s]*)?['\\\"]",
+   "\\\"github\\.com/anthropics/anthropic\\-sdk\\-go(?:/[^\\\"\\s]*)?\\\""
+  ],
+  "hints": [
+   "@anthropic-ai/sdk",
+   "anthropic",
+   "github.com/anthropics/anthropic-sdk-go"
+  ]
+ },
+ {
+  "id": "aws-bedrock",
+  "category": "llm_api",
+  "label": "AWS Bedrock",
+  "deps": [
+   "@aws-sdk/client-bedrock-runtime",
+   "aws-bedrock-token-generator",
+   "langchain-aws"
+  ],
+  "imports": [
+   "(?:\\bfrom\\s+|\\brequire\\(\\s*|\\bimport\\(\\s*|^\\s*import\\s+)['\\\"]@aws\\-sdk/client\\-bedrock\\-runtime(?:/[^'\\\"\\s]*)?['\\\"]",
+   "client\\(\\s*['\\\"]bedrock-runtime['\\\"]"
+  ],
+  "hints": [
+   "@aws-sdk/client-bedrock-runtime",
+   "bedrock-runtime"
+  ]
+ },
+ {
+  "id": "cohere",
+  "category": "llm_api",
+  "label": "Cohere API",
+  "deps": [
+   "cohere",
+   "cohere-ai"
+  ],
+  "imports": [
+   "^\\s*(?:from\\s+cohere(?:\\.[\\w.]+)?\\s+import\\b|import\\s+cohere(?:\\.[\\w.]+)?\\b)",
+   "(?:\\bfrom\\s+|\\brequire\\(\\s*|\\bimport\\(\\s*|^\\s*import\\s+)['\\\"]cohere\\-ai(?:/[^'\\\"\\s]*)?['\\\"]"
+  ],
+  "hints": [
+   "cohere",
+   "cohere-ai"
+  ]
+ },
+ {
+  "id": "google-gemini",
+  "category": "llm_api",
+  "label": "Google Gemini / Vertex AI",
+  "deps": [
+   "google-generativeai",
+   "google-genai",
+   "@google/generative-ai",
+   "@google/genai",
+   "google-cloud-aiplatform",
+   "@google-cloud/vertexai",
+   "github.com/google/generative-ai-go*"
+  ],
+  "imports": [
+   "^\\s*(?:from\\s+google\\s+import\\s+genai\\b|import\\s+google\\.generativeai\\b|from\\s+google\\.generativeai\\b|from\\s+google\\.genai\\b|import\\s+vertexai\\b|from\\s+vertexai\\b)",
+   "(?:\\bfrom\\s+|\\brequire\\(\\s*|\\bimport\\(\\s*|^\\s*import\\s+)['\\\"]@google/generative\\-ai(?:/[^'\\\"\\s]*)?['\\\"]",
+   "(?:\\bfrom\\s+|\\brequire\\(\\s*|\\bimport\\(\\s*|^\\s*import\\s+)['\\\"]@google/genai(?:/[^'\\\"\\s]*)?['\\\"]",
+   "(?:\\bfrom\\s+|\\brequire\\(\\s*|\\bimport\\(\\s*|^\\s*import\\s+)['\\\"]@google\\-cloud/vertexai(?:/[^'\\\"\\s]*)?['\\\"]"
+  ],
+  "hints": [
+   "@google-cloud/vertexai",
+   "@google/genai",
+   "@google/generative-ai",
+   "google"
+  ]
+ },
+ {
+  "id": "groq",
+  "category": "llm_api",
+  "label": "Groq API",
+  "deps": [
+   "groq",
+   "groq-sdk"
+  ],
+  "imports": [
+   "^\\s*(?:from\\s+groq(?:\\.[\\w.]+)?\\s+import\\b|import\\s+groq(?:\\.[\\w.]+)?\\b)",
+   "(?:\\bfrom\\s+|\\brequire\\(\\s*|\\bimport\\(\\s*|^\\s*import\\s+)['\\\"]groq\\-sdk(?:/[^'\\\"\\s]*)?['\\\"]"
+  ],
+  "hints": [
+   "groq",
+   "groq-sdk"
+  ]
+ },
+ {
+  "id": "huggingface-transformers",
+  "category": "llm_api",
+  "label": "Hugging Face transformers / hub",
+  "deps": [
+   "transformers",
+   "huggingface-hub",
+   "@huggingface/transformers",
+   "@xenova/transformers",
+   "@huggingface/inference",
+   "accelerate",
+   "peft",
+   "trl",
+   "diffusers"
+  ],
+  "imports": [
+   "^\\s*(?:from\\s+transformers(?:\\.[\\w.]+)?\\s+import\\b|import\\s+transformers(?:\\.[\\w.]+)?\\b)",
+   "^\\s*(?:from\\s+huggingface_hub(?:\\.[\\w.]+)?\\s+import\\b|import\\s+huggingface_hub(?:\\.[\\w.]+)?\\b)",
+   "(?:\\bfrom\\s+|\\brequire\\(\\s*|\\bimport\\(\\s*|^\\s*import\\s+)['\\\"]@huggingface/transformers(?:/[^'\\\"\\s]*)?['\\\"]",
+   "(?:\\bfrom\\s+|\\brequire\\(\\s*|\\bimport\\(\\s*|^\\s*import\\s+)['\\\"]@xenova/transformers(?:/[^'\\\"\\s]*)?['\\\"]",
+   "(?:\\bfrom\\s+|\\brequire\\(\\s*|\\bimport\\(\\s*|^\\s*import\\s+)['\\\"]@huggingface/inference(?:/[^'\\\"\\s]*)?['\\\"]"
+  ],
+  "hints": [
+   "@huggingface/inference",
+   "@huggingface/transformers",
+   "@xenova/transformers",
+   "huggingface_hub",
+   "transformers"
+  ]
+ },
+ {
+  "id": "instructor",
+  "category": "llm_api",
+  "label": "Instructor (structured outputs)",
+  "deps": [
+   "instructor",
+   "@instructor-ai/instructor"
+  ],
+  "imports": [
+   "^\\s*(?:from\\s+instructor(?:\\.[\\w.]+)?\\s+import\\b|import\\s+instructor(?:\\.[\\w.]+)?\\b)",
+   "(?:\\bfrom\\s+|\\brequire\\(\\s*|\\bimport\\(\\s*|^\\s*import\\s+)['\\\"]@instructor\\-ai/instructor(?:/[^'\\\"\\s]*)?['\\\"]"
+  ],
+  "hints": [
+   "@instructor-ai/instructor",
+   "instructor"
+  ]
+ },
+ {
+  "id": "litellm",
+  "category": "llm_api",
+  "label": "LiteLLM (provider gateway)",
+  "deps": [
+   "litellm",
+   "litellm-proxy"
+  ],
+  "imports": [
+   "^\\s*(?:from\\s+litellm(?:\\.[\\w.]+)?\\s+import\\b|import\\s+litellm(?:\\.[\\w.]+)?\\b)",
+   "(?:\\bfrom\\s+|\\brequire\\(\\s*|\\bimport\\(\\s*|^\\s*import\\s+)['\\\"]litellm(?:/[^'\\\"\\s]*)?['\\\"]"
+  ],
+  "hints": [
+   "litellm"
+  ]
+ },
+ {
+  "id": "llama-cpp",
+  "category": "llm_api",
+  "label": "llama.cpp",
+  "deps": [
+   "llama-cpp-python",
+   "node-llama-cpp",
+   "llama-cpp-2",
+   "llama-cpp-rs",
+   "llama_cpp"
+  ],
+  "imports": [
+   "^\\s*(?:from\\s+llama_cpp(?:\\.[\\w.]+)?\\s+import\\b|import\\s+llama_cpp(?:\\.[\\w.]+)?\\b)",
+   "(?:\\bfrom\\s+|\\brequire\\(\\s*|\\bimport\\(\\s*|^\\s*import\\s+)['\\\"]node\\-llama\\-cpp(?:/[^'\\\"\\s]*)?['\\\"]",
+   "#include\\s*[<\\\"]llama\\.h[>\\\"]"
+  ],
+  "hints": [
+   "llama.h",
+   "llama_cpp",
+   "node-llama-cpp"
+  ]
+ },
+ {
+  "id": "mistral",
+  "category": "llm_api",
+  "label": "Mistral AI API",
+  "deps": [
+   "mistralai",
+   "@mistralai/mistralai",
+   "mistral-common"
+  ],
+  "imports": [
+   "^\\s*(?:from\\s+mistralai(?:\\.[\\w.]+)?\\s+import\\b|import\\s+mistralai(?:\\.[\\w.]+)?\\b)",
+   "(?:\\bfrom\\s+|\\brequire\\(\\s*|\\bimport\\(\\s*|^\\s*import\\s+)['\\\"]@mistralai/mistralai(?:/[^'\\\"\\s]*)?['\\\"]"
+  ],
+  "hints": [
+   "@mistralai/mistralai",
+   "mistralai"
+  ]
+ },
+ {
+  "id": "ollama",
+  "category": "llm_api",
+  "label": "Ollama (local models)",
+  "deps": [
+   "ollama",
+   "ollama-python",
+   "github.com/ollama/ollama*",
+   "ollama-rs",
+   "*ollama/ollama"
+  ],
+  "imports": [
+   "^\\s*(?:from\\s+ollama(?:\\.[\\w.]+)?\\s+import\\b|import\\s+ollama(?:\\.[\\w.]+)?\\b)",
+   "(?:\\bfrom\\s+|\\brequire\\(\\s*|\\bimport\\(\\s*|^\\s*import\\s+)['\\\"]ollama(?:/[^'\\\"\\s]*)?['\\\"]",
+   "\\blocalhost:11434\\b"
+  ],
+  "files": [
+   "**/Modelfile"
+  ],
+  "hints": [
+   "11434",
+   "ollama"
+  ]
+ },
+ {
+  "id": "openai",
+  "category": "llm_api",
+  "label": "OpenAI API",
+  "deps": [
+   "openai",
+   "async-openai",
+   "github.com/openai/openai-go*",
+   "com.openai:*",
+   "openai-java"
+  ],
+  "imports": [
+   "^\\s*(?:from\\s+openai(?:\\.[\\w.]+)?\\s+import\\b|import\\s+openai(?:\\.[\\w.]+)?\\b)",
+   "(?:\\bfrom\\s+|\\brequire\\(\\s*|\\bimport\\(\\s*|^\\s*import\\s+)['\\\"]openai(?:/[^'\\\"\\s]*)?['\\\"]",
+   "\\\"github\\.com/openai/openai\\-go(?:/[^\\\"\\s]*)?\\\""
+  ],
+  "hints": [
+   "github.com/openai/openai-go",
+   "openai"
+  ]
+ },
+ {
+  "id": "openrouter",
+  "category": "llm_api",
+  "label": "OpenRouter",
+  "deps": [
+   "@openrouter/*",
+   "openrouter"
+  ],
+  "imports": [
+   "openrouter\\.ai/api"
+  ],
+  "text": [
+   "openrouter\\.ai/api"
+  ],
+  "hints": [
+   "openrouter"
+  ]
+ },
+ {
+  "id": "outlines",
+  "category": "llm_api",
+  "label": "Outlines / constrained decoding",
+  "deps": [
+   "outlines",
+   "outlines-core",
+   "guidance",
+   "lm-format-enforcer"
+  ],
+  "imports": [
+   "^\\s*(?:from\\s+outlines(?:\\.[\\w.]+)?\\s+import\\b|import\\s+outlines(?:\\.[\\w.]+)?\\b)",
+   "^\\s*(?:from\\s+guidance(?:\\.[\\w.]+)?\\s+import\\b|import\\s+guidance(?:\\.[\\w.]+)?\\b)",
+   "^\\s*(?:from\\s+lmformatenforcer(?:\\.[\\w.]+)?\\s+import\\b|import\\s+lmformatenforcer(?:\\.[\\w.]+)?\\b)"
+  ],
+  "hints": [
+   "guidance",
+   "lmformatenforcer",
+   "outlines"
+  ]
+ },
+ {
+  "id": "vllm",
+  "category": "llm_api",
+  "label": "vLLM (inference server)",
+  "deps": [
+   "vllm",
+   "*vllm/vllm-openai"
+  ],
+  "imports": [
+   "^\\s*(?:from\\s+vllm(?:\\.[\\w.]+)?\\s+import\\b|import\\s+vllm(?:\\.[\\w.]+)?\\b)"
+  ],
+  "hints": [
+   "vllm"
+  ]
+ },
+ {
+  "id": "letta",
+  "category": "memory",
+  "label": "Letta / MemGPT",
+  "deps": [
+   "letta",
+   "letta-client",
+   "memgpt",
+   "pymemgpt",
+   "@letta-ai/letta-client"
+  ],
+  "imports": [
+   "^\\s*(?:from\\s+letta(?:\\.[\\w.]+)?\\s+import\\b|import\\s+letta(?:\\.[\\w.]+)?\\b)",
+   "^\\s*(?:from\\s+letta_client(?:\\.[\\w.]+)?\\s+import\\b|import\\s+letta_client(?:\\.[\\w.]+)?\\b)",
+   "^\\s*(?:from\\s+memgpt(?:\\.[\\w.]+)?\\s+import\\b|import\\s+memgpt(?:\\.[\\w.]+)?\\b)",
+   "(?:\\bfrom\\s+|\\brequire\\(\\s*|\\bimport\\(\\s*|^\\s*import\\s+)['\\\"]@letta\\-ai/letta\\-client(?:/[^'\\\"\\s]*)?['\\\"]"
+  ],
+  "hints": [
+   "@letta-ai/letta-client",
+   "letta",
+   "letta_client",
+   "memgpt"
+  ]
+ },
+ {
+  "id": "mem0",
+  "category": "memory",
+  "label": "mem0",
+  "deps": [
+   "mem0ai",
+   "mem0",
+   "@mem0/*"
+  ],
+  "imports": [
+   "^\\s*(?:from\\s+mem0(?:\\.[\\w.]+)?\\s+import\\b|import\\s+mem0(?:\\.[\\w.]+)?\\b)",
+   "(?:\\bfrom\\s+|\\brequire\\(\\s*|\\bimport\\(\\s*|^\\s*import\\s+)['\\\"]mem0ai(?:/[^'\\\"\\s]*)?['\\\"]"
+  ],
+  "hints": [
+   "mem0",
+   "mem0ai"
+  ]
+ },
+ {
+  "id": "zep",
+  "category": "memory",
+  "label": "Zep / Graphiti",
+  "deps": [
+   "zep-cloud",
+   "zep-python",
+   "@getzep/zep-cloud",
+   "graphiti-core"
+  ],
+  "imports": [
+   "^\\s*(?:from\\s+zep_cloud(?:\\.[\\w.]+)?\\s+import\\b|import\\s+zep_cloud(?:\\.[\\w.]+)?\\b)",
+   "^\\s*(?:from\\s+graphiti_core(?:\\.[\\w.]+)?\\s+import\\b|import\\s+graphiti_core(?:\\.[\\w.]+)?\\b)",
+   "(?:\\bfrom\\s+|\\brequire\\(\\s*|\\bimport\\(\\s*|^\\s*import\\s+)['\\\"]@getzep/zep\\-cloud(?:/[^'\\\"\\s]*)?['\\\"]"
+  ],
+  "hints": [
+   "@getzep/zep-cloud",
+   "graphiti_core",
+   "zep_cloud"
+  ]
+ },
+ {
+  "id": "arize-phoenix",
+  "category": "observability",
+  "label": "Arize Phoenix / OpenInference",
+  "deps": [
+   "arize-phoenix",
+   "arize-phoenix-otel",
+   "arize-phoenix-evals",
+   "@arizeai/*",
+   "openinference-*"
+  ],
+  "imports": [
+   "^\\s*(?:from\\s+phoenix(?:\\.[\\w.]+)?\\s+import\\b|import\\s+phoenix(?:\\.[\\w.]+)?\\b)",
+   "^\\s*(?:from\\s+openinference(?:\\.[\\w.]+)?\\s+import\\b|import\\s+openinference(?:\\.[\\w.]+)?\\b)",
+   "(?:\\bfrom\\s+|\\brequire\\(\\s*|\\bimport\\(\\s*|^\\s*import\\s+)['\\\"]@arizeai/openinference\\-semantic\\-conventions(?:/[^'\\\"\\s]*)?['\\\"]"
+  ],
+  "hints": [
+   "@arizeai/openinference-semantic-conventions",
+   "openinference",
+   "phoenix"
+  ]
+ },
+ {
+  "id": "helicone",
+  "category": "observability",
+  "label": "Helicone",
+  "deps": [
+   "helicone",
+   "@helicone/*",
+   "helicone-helpers"
+  ],
+  "text": [
+   "(?:oai|anthropic|gateway)\\.helicone\\.ai|Helicone-Auth"
+  ],
+  "hints": [
+   "helicone"
+  ]
+ },
+ {
+  "id": "langfuse",
+  "category": "observability",
+  "label": "Langfuse",
+  "deps": [
+   "langfuse",
+   "@langfuse/*",
+   "langfuse-*"
+  ],
+  "imports": [
+   "^\\s*(?:from\\s+langfuse(?:\\.[\\w.]+)?\\s+import\\b|import\\s+langfuse(?:\\.[\\w.]+)?\\b)",
+   "(?:\\bfrom\\s+|\\brequire\\(\\s*|\\bimport\\(\\s*|^\\s*import\\s+)['\\\"]langfuse(?:/[^'\\\"\\s]*)?['\\\"]",
+   "(?:\\bfrom\\s+|\\brequire\\(\\s*|\\bimport\\(\\s*|^\\s*import\\s+)['\\\"]@langfuse/tracing(?:/[^'\\\"\\s]*)?['\\\"]"
+  ],
+  "hints": [
+   "@langfuse/tracing",
+   "langfuse"
+  ]
+ },
+ {
+  "id": "langsmith",
+  "category": "observability",
+  "label": "LangSmith",
+  "deps": [
+   "langsmith"
+  ],
+  "imports": [
+   "^\\s*(?:from\\s+langsmith(?:\\.[\\w.]+)?\\s+import\\b|import\\s+langsmith(?:\\.[\\w.]+)?\\b)",
+   "(?:\\bfrom\\s+|\\brequire\\(\\s*|\\bimport\\(\\s*|^\\s*import\\s+)['\\\"]langsmith(?:/[^'\\\"\\s]*)?['\\\"]"
+  ],
+  "text": [
+   "LANGCHAIN_TRACING_V2|LANGSMITH_(?:API_KEY|TRACING)"
+  ],
+  "hints": [
+   "lang",
+   "langsmith"
+  ]
+ },
+ {
+  "id": "opentelemetry",
+  "category": "observability",
+  "label": "OpenTelemetry",
+  "deps": [
+   "opentelemetry-*",
+   "@opentelemetry/*",
+   "go.opentelemetry.io/*",
+   "io.opentelemetry*",
+   "opentelemetry"
+  ],
+  "imports": [
+   "^\\s*(?:from\\s+opentelemetry(?:\\.[\\w.]+)?\\s+import\\b|import\\s+opentelemetry(?:\\.[\\w.]+)?\\b)",
+   "(?:\\bfrom\\s+|\\brequire\\(\\s*|\\bimport\\(\\s*|^\\s*import\\s+)['\\\"]@opentelemetry/api(?:/[^'\\\"\\s]*)?['\\\"]",
+   "\\\"go\\.opentelemetry\\.io/otel(?:/[^\\\"\\s]*)?\\\""
+  ],
+  "text": [
+   "OTEL_EXPORTER_OTLP_[A-Z_]+|OTEL_SERVICE_NAME"
+  ],
+  "files": [
+   "**/otel-collector*.y*ml",
+   "**/otelcol*.y*ml"
+  ],
+  "hints": [
+   "@opentelemetry/api",
+   "go.opentelemetry.io/otel",
+   "opentelemetry",
+   "otel_"
+  ]
+ },
+ {
+  "id": "a2a",
+  "category": "protocol",
+  "label": "Agent2Agent protocol (A2A)",
+  "deps": [
+   "a2a-sdk",
+   "@a2a-js/sdk",
+   "python-a2a",
+   "a2a-python",
+   "github.com/a2aproject/*",
+   "a2a-java-sdk*",
+   "io.github.a2asdk*",
+   "a2a-rs",
+   "a2a-*-sdk"
+  ],
+  "imports": [
+   "^\\s*(?:from\\s+a2a(?:\\.[\\w.]+)?\\s+import\\b|import\\s+a2a(?:\\.[\\w.]+)?\\b)",
+   "(?:\\bfrom\\s+|\\brequire\\(\\s*|\\bimport\\(\\s*|^\\s*import\\s+)['\\\"]@a2a\\-js/sdk(?:/[^'\\\"\\s]*)?['\\\"]"
+  ],
+  "files": [
+   "**/.well-known/agent.json",
+   "**/.well-known/agent-card.json",
+   "**/agent-card.json",
+   "**/agent_card.json"
+  ],
+  "json_keys": [
+   "defaultInputModes&skills",
+   "capabilities&skills&protocolVersion"
+  ],
+  "hints": [
+   "@a2a-js/sdk",
+   "a2a"
+  ],
+  "role_hints": {
+   "server": "A2AStarletteApplication|A2AFastAPIApplication|A2AServer|AgentExecutor|DefaultRequestHandler|(?:^|/)\\.well-known/agent",
+   "client": "A2AClient|A2ACardResolver|ClientFactory|A2ACardResolver"
+  }
+ },
+ {
+  "id": "graphql",
+  "category": "protocol",
+  "label": "GraphQL",
+  "deps": [
+   "graphql",
+   "graphql-core",
+   "graphene",
+   "strawberry-graphql",
+   "ariadne",
+   "apollo-server*",
+   "@apollo/*",
+   "graphql-request",
+   "urql",
+   "@urql/*",
+   "github.com/99designs/gqlgen*",
+   "async-graphql",
+   "graphql-js"
+  ],
+  "imports": [
+   "^\\s*(?:from\\s+graphql(?:\\.[\\w.]+)?\\s+import\\b|import\\s+graphql(?:\\.[\\w.]+)?\\b)",
+   "^\\s*(?:from\\s+strawberry(?:\\.[\\w.]+)?\\s+import\\b|import\\s+strawberry(?:\\.[\\w.]+)?\\b)",
+   "^\\s*(?:from\\s+graphene(?:\\.[\\w.]+)?\\s+import\\b|import\\s+graphene(?:\\.[\\w.]+)?\\b)",
+   "(?:\\bfrom\\s+|\\brequire\\(\\s*|\\bimport\\(\\s*|^\\s*import\\s+)['\\\"]graphql(?:/[^'\\\"\\s]*)?['\\\"]",
+   "(?:\\bfrom\\s+|\\brequire\\(\\s*|\\bimport\\(\\s*|^\\s*import\\s+)['\\\"]@apollo/client(?:/[^'\\\"\\s]*)?['\\\"]"
+  ],
+  "files": [
+   "**/*.graphql",
+   "**/*.gql",
+   "**/schema.graphqls"
+  ],
+  "hints": [
+   "@apollo/client",
+   "graphene",
+   "graphql",
+   "strawberry"
+  ]
+ },
+ {
+  "id": "grpc-protobuf",
+  "category": "protocol",
+  "label": "gRPC / Protocol Buffers",
+  "deps": [
+   "grpcio",
+   "grpcio-tools",
+   "protobuf",
+   "@grpc/grpc-js",
+   "@grpc/proto-loader",
+   "google.golang.org/grpc*",
+   "google.golang.org/protobuf*",
+   "tonic",
+   "prost",
+   "io.grpc:*",
+   "connectrpc*",
+   "@connectrpc/*",
+   "@bufbuild/protobuf",
+   "buf",
+   "grpcio-status"
+  ],
+  "imports": [
+   "^\\s*(?:from\\s+grpc(?:\\.[\\w.]+)?\\s+import\\b|import\\s+grpc(?:\\.[\\w.]+)?\\b)",
+   "(?:\\bfrom\\s+|\\brequire\\(\\s*|\\bimport\\(\\s*|^\\s*import\\s+)['\\\"]@grpc/grpc\\-js(?:/[^'\\\"\\s]*)?['\\\"]"
+  ],
+  "files": [
+   "**/*.proto",
+   "**/buf.yaml",
+   "**/buf.gen.yaml"
+  ],
+  "hints": [
+   "@grpc/grpc-js",
+   "grpc"
+  ]
+ },
+ {
+  "id": "json-rpc",
+  "category": "protocol",
+  "label": "JSON-RPC 2.0",
+  "deps": [
+   "jsonrpcserver",
+   "jsonrpcclient",
+   "json-rpc",
+   "jsonrpclib",
+   "jsonrpclib-pelix",
+   "jsonrpc-lite",
+   "json-rpc-2.0",
+   "vscode-jsonrpc",
+   "jsonrpsee",
+   "jsonrpc-core",
+   "github.com/sourcegraph/jsonrpc2*",
+   "github.com/creachadair/jrpc2*",
+   "jsonrpc-*"
+  ],
+  "text": [
+   "[\\\"']?jsonrpc[\\\"']?\\s*[:=]\\s*[\\\"']2\\.0[\\\"']"
+  ],
+  "hints": [
+   "jsonrpc"
+  ]
+ },
+ {
+  "id": "lsp",
+  "category": "protocol",
+  "label": "Language Server Protocol",
+  "deps": [
+   "pygls",
+   "lsprotocol",
+   "multilspy",
+   "vscode-languageserver",
+   "vscode-languageclient",
+   "vscode-languageserver-textdocument",
+   "tower-lsp",
+   "lsp-types",
+   "lsp-server",
+   "go.lsp.dev/*",
+   "github.com/tliron/glsp*",
+   "monaco-languageclient"
+  ],
+  "imports": [
+   "^\\s*(?:from\\s+pygls(?:\\.[\\w.]+)?\\s+import\\b|import\\s+pygls(?:\\.[\\w.]+)?\\b)",
+   "^\\s*(?:from\\s+multilspy(?:\\.[\\w.]+)?\\s+import\\b|import\\s+multilspy(?:\\.[\\w.]+)?\\b)",
+   "(?:\\bfrom\\s+|\\brequire\\(\\s*|\\bimport\\(\\s*|^\\s*import\\s+)['\\\"]vscode\\-languageserver(?:/[^'\\\"\\s]*)?['\\\"]",
+   "(?:\\bfrom\\s+|\\brequire\\(\\s*|\\bimport\\(\\s*|^\\s*import\\s+)['\\\"]vscode\\-languageclient(?:/[^'\\\"\\s]*)?['\\\"]"
+  ],
+  "text": [
+   "textDocument/(?:didOpen|didChange|completion|hover|definition|references|documentSymbol)"
+  ],
+  "hints": [
+   "multilspy",
+   "pygls",
+   "textdocument/",
+   "vscode-languageclient",
+   "vscode-languageserver"
+  ],
+  "role_hints": {
+   "server": "LanguageServer\\(|createConnection\\(|vscode-languageserver|tower_lsp|lsp_server",
+   "client": "LanguageClient|multilspy|spawn.*(?:pyright|gopls|rust-analyzer|typescript-language-server)"
+  }
+ },
+ {
+  "id": "mcp",
+  "category": "protocol",
+  "label": "Model Context Protocol",
+  "deps": [
+   "mcp",
+   "fastmcp",
+   "mcp-use",
+   "fastapi-mcp",
+   "langchain-mcp-adapters",
+   "@langchain/mcp-adapters",
+   "@modelcontextprotocol/*",
+   "modelcontextprotocol*",
+   "github.com/modelcontextprotocol/*",
+   "github.com/mark3labs/mcp-go*",
+   "rmcp",
+   "io.modelcontextprotocol*",
+   "mcp-framework",
+   "@mcp-use/*",
+   "mcp-agent",
+   "fastmcp-*"
+  ],
+  "imports": [
+   "^\\s*(?:from\\s+mcp(?:\\.[\\w.]+)?\\s+import\\b|import\\s+mcp(?:\\.[\\w.]+)?\\b)",
+   "^\\s*(?:from\\s+fastmcp(?:\\.[\\w.]+)?\\s+import\\b|import\\s+fastmcp(?:\\.[\\w.]+)?\\b)",
+   "(?:\\bfrom\\s+|\\brequire\\(\\s*|\\bimport\\(\\s*|^\\s*import\\s+)['\\\"]@modelcontextprotocol/sdk(?:/[^'\\\"\\s]*)?['\\\"]",
+   "(?:\\bfrom\\s+|\\brequire\\(\\s*|\\bimport\\(\\s*|^\\s*import\\s+)['\\\"]fastmcp(?:/[^'\\\"\\s]*)?['\\\"]",
+   "\\\"github\\.com/mark3labs/mcp\\-go(?:/[^\\\"\\s]*)?\\\"",
+   "\\\"github\\.com/modelcontextprotocol/go\\-sdk(?:/[^\\\"\\s]*)?\\\""
+  ],
+  "text": [
+   "modelcontextprotocol\\.io/schemas|static\\.modelcontextprotocol\\.io"
+  ],
+  "files": [
+   "**/.mcp.json",
+   "**/mcp.json"
+  ],
+  "json_keys": [
+   "mcpServers"
+  ],
+  "hints": [
+   "@modelcontextprotocol/sdk",
+   "fastmcp",
+   "github.com/mark3labs/mcp-go",
+   "github.com/modelcontextprotocol/go-sdk",
+   "mcp",
+   "modelcontextprotocol"
+  ],
+  "role_hints": {
+   "server": "FastMCP|McpServer|new\\s+Server\\(|mcp\\.server|@mcp\\.(?:tool|resource|prompt)|server\\.(?:tool|registerTool|setRequestHandler|resource)\\b|NewMCPServer|mcp-go/server|ServerCapabilities|(?:^|/)server\\.json$",
+   "client": "ClientSession|StdioClientTransport|stdio_client|MCPClient|MultiServerMCPClient|sse_client|streamablehttp_client|new\\s+Client\\(|\\\"mcpServers\\\"|mcp-go/client|NewStdioMCPClient|(?:^|/)\\.mcp\\.json$|@modelcontextprotocol/sdk/client|client/(?:stdio|sse|streamableHttp)"
+  },
+  "files_json": [
+   {
+    "glob": "**/server.json",
+    "key": "$schema",
+    "contains": "modelcontextprotocol"
+   }
+  ]
+ },
+ {
+  "id": "openapi",
+  "category": "protocol",
+  "label": "OpenAPI / Swagger",
+  "deps": [
+   "openapi-generator*",
+   "openapi-typescript",
+   "openapi-core",
+   "openapi-spec-validator",
+   "swagger-ui-express",
+   "swagger-ui-dist",
+   "@apidevtools/swagger-parser",
+   "springdoc-openapi*",
+   "drf-spectacular",
+   "@redocly/*",
+   "@hey-api/*",
+   "fastapi-openapi*"
+  ],
+  "text": [
+   "^\\s*openapi\\s*:\\s*['\\\"]?3\\.\\d|\\\"openapi\\\"\\s*:\\s*\\\"3\\.\\d"
+  ],
+  "files": [
+   "**/openapi.json",
+   "**/openapi.y*ml",
+   "**/swagger.json",
+   "**/swagger.y*ml",
+   "**/openapi/*.y*ml"
+  ],
+  "hints": [
+   "openapi"
+  ]
+ },
+ {
+  "id": "bm25",
+  "category": "retrieval",
+  "label": "BM25 keyword ranking",
+  "deps": [
+   "rank-bm25",
+   "bm25s",
+   "bm25",
+   "okapibm25",
+   "wink-bm25-text-search",
+   "tantivy",
+   "pyserini"
+  ],
+  "imports": [
+   "^\\s*(?:from\\s+rank_bm25(?:\\.[\\w.]+)?\\s+import\\b|import\\s+rank_bm25(?:\\.[\\w.]+)?\\b)",
+   "^\\s*(?:from\\s+bm25s(?:\\.[\\w.]+)?\\s+import\\b|import\\s+bm25s(?:\\.[\\w.]+)?\\b)",
+   "^\\s*(?:from\\s+tantivy(?:\\.[\\w.]+)?\\s+import\\b|import\\s+tantivy(?:\\.[\\w.]+)?\\b)",
+   "\\bBM25(?:Okapi|Plus|L|Retriever|Index|Search)?\\b"
+  ],
+  "hints": [
+   "bm25",
+   "bm25s",
+   "rank_bm25",
+   "tantivy"
+  ]
+ },
+ {
+  "id": "embeddings",
+  "category": "retrieval",
+  "label": "Text embeddings",
+  "deps": [
+   "sentence-transformers",
+   "fastembed",
+   "voyageai",
+   "@xenova/transformers",
+   "text-embeddings*",
+   "langchain-voyageai"
+  ],
+  "imports": [
+   "^\\s*(?:from\\s+sentence_transformers(?:\\.[\\w.]+)?\\s+import\\b|import\\s+sentence_transformers(?:\\.[\\w.]+)?\\b)",
+   "^\\s*(?:from\\s+fastembed(?:\\.[\\w.]+)?\\s+import\\b|import\\s+fastembed(?:\\.[\\w.]+)?\\b)",
+   "^\\s*(?:from\\s+voyageai(?:\\.[\\w.]+)?\\s+import\\b|import\\s+voyageai(?:\\.[\\w.]+)?\\b)",
+   "\\bSentenceTransformer\\(|\\.embeddings\\.create\\(|\\bembed_documents\\(|\\bembed_query\\(|text-embedding-(?:3|ada|004)|\\bembedContent\\("
+  ],
+  "hints": [
+   "embed",
+   "fastembed",
+   "sentence_transformers",
+   "voyageai"
+  ]
+ },
+ {
+  "id": "rerankers",
+  "category": "retrieval",
+  "label": "Rerankers (cross-encoder reranking)",
+  "deps": [
+   "rerankers",
+   "flashrank",
+   "flagembedding",
+   "langchain-cohere"
+  ],
+  "imports": [
+   "^\\s*(?:from\\s+rerankers(?:\\.[\\w.]+)?\\s+import\\b|import\\s+rerankers(?:\\.[\\w.]+)?\\b)",
+   "^\\s*(?:from\\s+flashrank(?:\\.[\\w.]+)?\\s+import\\b|import\\s+flashrank(?:\\.[\\w.]+)?\\b)",
+   "^\\s*(?:from\\s+FlagEmbedding(?:\\.[\\w.]+)?\\s+import\\b|import\\s+FlagEmbedding(?:\\.[\\w.]+)?\\b)",
+   "\\bCrossEncoder\\b|\\bFlashrankRerank\\b|\\bCohereRerank\\b|\\.rerank\\(|bge-reranker|rerank-(?:english|multilingual|v3)",
+   "\\bCrossEncoder\\b"
+  ],
+  "hints": [
+   "crossencoder",
+   "flagembedding",
+   "flashrank",
+   "rerank",
+   "rerankers"
+  ]
+ },
+ {
+  "id": "tree-sitter",
+  "category": "retrieval",
+  "label": "tree-sitter parsing",
+  "deps": [
+   "tree-sitter",
+   "tree-sitter-*",
+   "tree-sitter-language-pack",
+   "tree-sitter-languages",
+   "web-tree-sitter",
+   "github.com/smacker/go-tree-sitter*",
+   "tree_sitter_languages"
+  ],
+  "imports": [
+   "^\\s*(?:from\\s+tree_sitter(?:\\.[\\w.]+)?\\s+import\\b|import\\s+tree_sitter(?:\\.[\\w.]+)?\\b)",
+   "^\\s*(?:from\\s+tree_sitter_languages(?:\\.[\\w.]+)?\\s+import\\b|import\\s+tree_sitter_languages(?:\\.[\\w.]+)?\\b)",
+   "(?:\\bfrom\\s+|\\brequire\\(\\s*|\\bimport\\(\\s*|^\\s*import\\s+)['\\\"]web\\-tree\\-sitter(?:/[^'\\\"\\s]*)?['\\\"]",
+   "(?:\\bfrom\\s+|\\brequire\\(\\s*|\\bimport\\(\\s*|^\\s*import\\s+)['\\\"]tree\\-sitter(?:/[^'\\\"\\s]*)?['\\\"]"
+  ],
+  "hints": [
+   "tree-sitter",
+   "tree_sitter",
+   "tree_sitter_languages",
+   "web-tree-sitter"
+  ]
+ },
+ {
+  "id": "docker-sandbox",
+  "category": "sandbox",
+  "label": "Docker container sandbox (SDK)",
+  "deps": [
+   "docker",
+   "dockerode",
+   "testcontainers",
+   "github.com/docker/docker*",
+   "github.com/moby/moby*",
+   "bollard",
+   "docker-py"
+  ],
+  "imports": [
+   "\\bdocker\\.from_env\\(|\\bdocker\\.DockerClient\\(|^\\s*import\\s+docker\\b",
+   "(?:\\bfrom\\s+|\\brequire\\(\\s*|\\bimport\\(\\s*|^\\s*import\\s+)['\\\"]dockerode(?:/[^'\\\"\\s]*)?['\\\"]",
+   "\\\"github\\.com/docker/docker/client(?:/[^\\\"\\s]*)?\\\""
+  ],
+  "hints": [
+   "docker",
+   "dockerode",
+   "github.com/docker/docker/client"
+  ]
+ },
+ {
+  "id": "e2b",
+  "category": "sandbox",
+  "label": "E2B sandboxes",
+  "deps": [
+   "e2b",
+   "e2b-code-interpreter",
+   "@e2b/code-interpreter",
+   "e2b-desktop",
+   "@e2b/sdk"
+  ],
+  "imports": [
+   "^\\s*(?:from\\s+e2b(?:\\.[\\w.]+)?\\s+import\\b|import\\s+e2b(?:\\.[\\w.]+)?\\b)",
+   "^\\s*(?:from\\s+e2b_code_interpreter(?:\\.[\\w.]+)?\\s+import\\b|import\\s+e2b_code_interpreter(?:\\.[\\w.]+)?\\b)",
+   "(?:\\bfrom\\s+|\\brequire\\(\\s*|\\bimport\\(\\s*|^\\s*import\\s+)['\\\"]e2b(?:/[^'\\\"\\s]*)?['\\\"]",
+   "(?:\\bfrom\\s+|\\brequire\\(\\s*|\\bimport\\(\\s*|^\\s*import\\s+)['\\\"]@e2b/code\\-interpreter(?:/[^'\\\"\\s]*)?['\\\"]"
+  ],
+  "hints": [
+   "@e2b/code-interpreter",
+   "e2b",
+   "e2b_code_interpreter"
+  ]
+ },
+ {
+  "id": "firecracker",
+  "category": "sandbox",
+  "label": "Firecracker microVMs",
+  "deps": [
+   "firecracker-python",
+   "github.com/firecracker-microvm/*",
+   "firecracker-go-sdk",
+   "firecracker"
+  ],
+  "imports": [
+   "\\bfirecracker(?:[-_]?(?:vm|microvm|containerd|sdk))?\\b"
+  ],
+  "files": [
+   "**/firecracker*.json"
+  ],
+  "hints": [
+   "firecracker"
+  ]
+ },
+ {
+  "id": "modal",
+  "category": "sandbox",
+  "label": "Modal (serverless compute)",
+  "deps": [
+   "modal",
+   "modal-client"
+  ],
+  "imports": [
+   "^\\s*(?:from\\s+modal(?:\\.[\\w.]+)?\\s+import\\b|import\\s+modal(?:\\.[\\w.]+)?\\b)"
+  ],
+  "hints": [
+   "modal"
+  ]
+ },
+ {
+  "id": "os-sandbox",
+  "category": "sandbox",
+  "label": "OS-level sandboxing (bubblewrap, seatbelt, landlock)",
+  "deps": [
+   "landlock",
+   "seccompiler",
+   "libseccomp*",
+   "pyseccomp"
+  ],
+  "imports": [
+   "\\b(?:bwrap|bubblewrap|sandbox-exec|landlock|seccomp)\\b"
+  ],
+  "hints": [
+   "b"
+  ]
+ },
+ {
+  "id": "wasm-pyodide",
+  "category": "sandbox",
+  "label": "WebAssembly / Pyodide sandbox",
+  "deps": [
+   "pyodide",
+   "pyodide-py",
+   "wasmtime",
+   "wasmer",
+   "@wasmer/*",
+   "extism",
+   "@extism/*",
+   "quickjs-emscripten",
+   "github.com/tetratelabs/wazero*",
+   "wasmtime-py"
+  ],
+  "imports": [
+   "\\bloadPyodide\\b|^\\s*(?:import|from)\\s+pyodide\\b|\\bWebAssembly\\.instantiate\\b",
+   "\\bWebAssembly\\.instantiate"
+  ],
+  "files": [
+   "**/*.wasm"
+  ],
+  "hints": [
+   "pyodide",
+   "webassembly"
+  ]
+ },
+ {
+  "id": "go-testing",
+  "category": "test",
+  "label": "Go testing",
+  "files": [
+   "**/*_test.go"
+  ]
+ },
+ {
+  "id": "jest",
+  "category": "test",
+  "label": "Jest",
+  "deps": [
+   "jest",
+   "ts-jest",
+   "@jest/*"
+  ],
+  "files": [
+   "**/jest.config.*"
+  ]
+ },
+ {
+  "id": "junit",
+  "category": "test",
+  "label": "JUnit",
+  "deps": [
+   "junit:junit",
+   "org.junit*",
+   "org.junit.jupiter:*",
+   "junit-jupiter*"
+  ]
+ },
+ {
+  "id": "playwright",
+  "category": "test",
+  "label": "Playwright",
+  "deps": [
+   "playwright",
+   "@playwright/test",
+   "pytest-playwright"
+  ],
+  "imports": [
+   "^\\s*(?:from\\s+playwright(?:\\.[\\w.]+)?\\s+import\\b|import\\s+playwright(?:\\.[\\w.]+)?\\b)",
+   "(?:\\bfrom\\s+|\\brequire\\(\\s*|\\bimport\\(\\s*|^\\s*import\\s+)['\\\"]@playwright/test(?:/[^'\\\"\\s]*)?['\\\"]"
+  ],
+  "files": [
+   "**/playwright.config.*"
+  ],
+  "hints": [
+   "@playwright/test",
+   "playwright"
+  ]
+ },
+ {
+  "id": "pytest",
+  "category": "test",
+  "label": "pytest",
+  "deps": [
+   "pytest",
+   "pytest-*"
+  ],
+  "imports": [
+   "^\\s*(?:from\\s+pytest(?:\\.[\\w.]+)?\\s+import\\b|import\\s+pytest(?:\\.[\\w.]+)?\\b)"
+  ],
+  "files": [
+   "**/pytest.ini",
+   "**/conftest.py"
+  ],
+  "hints": [
+   "pytest"
+  ]
+ },
+ {
+  "id": "vitest",
+  "category": "test",
+  "label": "Vitest",
+  "deps": [
+   "vitest"
+  ],
+  "files": [
+   "**/vitest.config.*"
+  ]
+ },
+ {
+  "id": "sse",
+  "category": "transport",
+  "label": "Server-Sent Events",
+  "deps": [
+   "sse-starlette",
+   "sse.js",
+   "eventsource",
+   "eventsource-parser",
+   "@microsoft/fetch-event-source",
+   "httpx-sse",
+   "sseclient-py",
+   "sseclient",
+   "github.com/r3labs/sse*",
+   "reqwest-eventsource",
+   "flask-sse"
+  ],
+  "imports": [
+   "\\bnew\\s+EventSource\\(|\\bEventSourceResponse\\b|\\bSSEClient\\b",
+   "\\bSseServerTransport\\b|\\bsse_client\\b"
+  ],
+  "text": [
+   "text/event-stream"
+  ],
+  "hints": [
+   "event-stream",
+   "eventsource",
+   "sse"
+  ]
+ },
+ {
+  "id": "websocket",
+  "category": "transport",
+  "label": "WebSocket",
+  "deps": [
+   "websockets",
+   "websocket-client",
+   "ws",
+   "socket.io",
+   "socket.io-client",
+   "python-socketio",
+   "flask-socketio",
+   "@fastify/websocket",
+   "github.com/gorilla/websocket*",
+   "tokio-tungstenite",
+   "tungstenite",
+   "uvicorn[standard]",
+   "wsproto",
+   "channels"
+  ],
+  "imports": [
+   "^\\s*(?:from\\s+websockets(?:\\.[\\w.]+)?\\s+import\\b|import\\s+websockets(?:\\.[\\w.]+)?\\b)",
+   "^\\s*(?:from\\s+websocket(?:\\.[\\w.]+)?\\s+import\\b|import\\s+websocket(?:\\.[\\w.]+)?\\b)",
+   "\\bnew\\s+WebSocket\\(",
+   "@(?:app|router)\\.websocket\\(",
+   "(?:\\bfrom\\s+|\\brequire\\(\\s*|\\bimport\\(\\s*|^\\s*import\\s+)['\\\"]ws(?:/[^'\\\"\\s]*)?['\\\"]",
+   "(?:\\bfrom\\s+|\\brequire\\(\\s*|\\bimport\\(\\s*|^\\s*import\\s+)['\\\"]socket\\.io(?:/[^'\\\"\\s]*)?['\\\"]",
+   "\\bWebSocketEndpoint\\b|\\bWebSocketServer\\b"
+  ],
+  "hints": [
+   "socket.io",
+   "websocket",
+   "websockets",
+   "ws"
+  ]
+ },
+ {
+  "id": "django",
+  "category": "ui",
+  "label": "Django",
+  "deps": [
+   "django"
+  ],
+  "imports": [
+   "^\\s*(?:from\\s+django(?:\\.[\\w.]+)?\\s+import\\b|import\\s+django(?:\\.[\\w.]+)?\\b)"
+  ],
+  "files": [
+   "**/manage.py"
+  ],
+  "hints": [
+   "django"
+  ]
+ },
+ {
+  "id": "express",
+  "category": "ui",
+  "label": "Express",
+  "deps": [
+   "express",
+   "fastify",
+   "koa",
+   "hono"
+  ],
+  "imports": [
+   "(?:\\bfrom\\s+|\\brequire\\(\\s*|\\bimport\\(\\s*|^\\s*import\\s+)['\\\"]express(?:/[^'\\\"\\s]*)?['\\\"]",
+   "(?:\\bfrom\\s+|\\brequire\\(\\s*|\\bimport\\(\\s*|^\\s*import\\s+)['\\\"]fastify(?:/[^'\\\"\\s]*)?['\\\"]",
+   "(?:\\bfrom\\s+|\\brequire\\(\\s*|\\bimport\\(\\s*|^\\s*import\\s+)['\\\"]hono(?:/[^'\\\"\\s]*)?['\\\"]"
+  ],
+  "hints": [
+   "express",
+   "fastify",
+   "hono"
+  ]
+ },
+ {
+  "id": "fastapi",
+  "category": "ui",
+  "label": "FastAPI",
+  "deps": [
+   "fastapi",
+   "fastapi-slim"
+  ],
+  "imports": [
+   "^\\s*(?:from\\s+fastapi(?:\\.[\\w.]+)?\\s+import\\b|import\\s+fastapi(?:\\.[\\w.]+)?\\b)"
+  ],
+  "hints": [
+   "fastapi"
+  ]
+ },
+ {
+  "id": "flask",
+  "category": "ui",
+  "label": "Flask",
+  "deps": [
+   "flask",
+   "quart"
+  ],
+  "imports": [
+   "^\\s*(?:from\\s+flask(?:\\.[\\w.]+)?\\s+import\\b|import\\s+flask(?:\\.[\\w.]+)?\\b)",
+   "^\\s*(?:from\\s+quart(?:\\.[\\w.]+)?\\s+import\\b|import\\s+quart(?:\\.[\\w.]+)?\\b)"
+  ],
+  "hints": [
+   "flask",
+   "quart"
+  ]
+ },
+ {
+  "id": "gradio",
+  "category": "ui",
+  "label": "Gradio",
+  "deps": [
+   "gradio",
+   "gradio-client"
+  ],
+  "imports": [
+   "^\\s*(?:from\\s+gradio(?:\\.[\\w.]+)?\\s+import\\b|import\\s+gradio(?:\\.[\\w.]+)?\\b)"
+  ],
+  "hints": [
+   "gradio"
+  ]
+ },
+ {
+  "id": "nextjs",
+  "category": "ui",
+  "label": "Next.js",
+  "deps": [
+   "next"
+  ],
+  "imports": [
+   "(?:\\bfrom\\s+|\\brequire\\(\\s*|\\bimport\\(\\s*|^\\s*import\\s+)['\\\"]next(?:/[^'\\\"\\s]*)?['\\\"]"
+  ],
+  "files": [
+   "**/next.config.js",
+   "**/next.config.mjs",
+   "**/next.config.ts"
+  ],
+  "hints": [
+   "next"
+  ]
+ },
+ {
+  "id": "react",
+  "category": "ui",
+  "label": "React",
+  "deps": [
+   "react",
+   "react-dom"
+  ],
+  "imports": [
+   "(?:\\bfrom\\s+|\\brequire\\(\\s*|\\bimport\\(\\s*|^\\s*import\\s+)['\\\"]react(?:/[^'\\\"\\s]*)?['\\\"]"
+  ],
+  "hints": [
+   "react"
+  ]
+ },
+ {
+  "id": "streamlit",
+  "category": "ui",
+  "label": "Streamlit",
+  "deps": [
+   "streamlit"
+  ],
+  "imports": [
+   "^\\s*(?:from\\s+streamlit(?:\\.[\\w.]+)?\\s+import\\b|import\\s+streamlit(?:\\.[\\w.]+)?\\b)"
+  ],
+  "hints": [
+   "streamlit"
+  ]
+ },
+ {
+  "id": "textual",
+  "category": "ui",
+  "label": "Textual (terminal UI)",
+  "deps": [
+   "textual",
+   "ink",
+   "@inkjs/ui",
+   "bubbletea",
+   "github.com/charmbracelet/bubbletea*",
+   "ratatui",
+   "prompt-toolkit"
+  ],
+  "imports": [
+   "^\\s*(?:from\\s+textual(?:\\.[\\w.]+)?\\s+import\\b|import\\s+textual(?:\\.[\\w.]+)?\\b)",
+   "^\\s*(?:from\\s+prompt_toolkit(?:\\.[\\w.]+)?\\s+import\\b|import\\s+prompt_toolkit(?:\\.[\\w.]+)?\\b)",
+   "(?:\\bfrom\\s+|\\brequire\\(\\s*|\\bimport\\(\\s*|^\\s*import\\s+)['\\\"]ink(?:/[^'\\\"\\s]*)?['\\\"]"
+  ],
+  "hints": [
+   "ink",
+   "prompt_toolkit",
+   "textual"
+  ]
+ },
+ {
+  "id": "chroma",
+  "category": "vector_store",
+  "label": "Chroma",
+  "deps": [
+   "chromadb",
+   "chromadb-client",
+   "chroma-hnswlib",
+   "@chroma-core/*",
+   "langchain-chroma",
+   "*chromadb/chroma",
+   "*chroma-core/chroma"
+  ],
+  "imports": [
+   "^\\s*(?:from\\s+chromadb(?:\\.[\\w.]+)?\\s+import\\b|import\\s+chromadb(?:\\.[\\w.]+)?\\b)",
+   "(?:\\bfrom\\s+|\\brequire\\(\\s*|\\bimport\\(\\s*|^\\s*import\\s+)['\\\"]chromadb(?:/[^'\\\"\\s]*)?['\\\"]"
+  ],
+  "hints": [
+   "chromadb"
+  ]
+ },
+ {
+  "id": "faiss",
+  "category": "vector_store",
+  "label": "FAISS",
+  "deps": [
+   "faiss-cpu",
+   "faiss-gpu",
+   "faiss",
+   "faiss-node",
+   "faiss-gpu-cu12"
+  ],
+  "imports": [
+   "^\\s*(?:from\\s+faiss(?:\\.[\\w.]+)?\\s+import\\b|import\\s+faiss(?:\\.[\\w.]+)?\\b)",
+   "(?:\\bfrom\\s+|\\brequire\\(\\s*|\\bimport\\(\\s*|^\\s*import\\s+)['\\\"]faiss\\-node(?:/[^'\\\"\\s]*)?['\\\"]"
+  ],
+  "hints": [
+   "faiss",
+   "faiss-node"
+  ]
+ },
+ {
+  "id": "lancedb",
+  "category": "vector_store",
+  "label": "LanceDB",
+  "deps": [
+   "lancedb",
+   "@lancedb/lancedb",
+   "vectordb",
+   "lance"
+  ],
+  "imports": [
+   "^\\s*(?:from\\s+lancedb(?:\\.[\\w.]+)?\\s+import\\b|import\\s+lancedb(?:\\.[\\w.]+)?\\b)",
+   "(?:\\bfrom\\s+|\\brequire\\(\\s*|\\bimport\\(\\s*|^\\s*import\\s+)['\\\"]@lancedb/lancedb(?:/[^'\\\"\\s]*)?['\\\"]",
+   "(?:\\bfrom\\s+|\\brequire\\(\\s*|\\bimport\\(\\s*|^\\s*import\\s+)['\\\"]vectordb(?:/[^'\\\"\\s]*)?['\\\"]"
+  ],
+  "hints": [
+   "@lancedb/lancedb",
+   "lancedb",
+   "vectordb"
+  ]
+ },
+ {
+  "id": "milvus",
+  "category": "vector_store",
+  "label": "Milvus",
+  "deps": [
+   "pymilvus",
+   "milvus-lite",
+   "@zilliz/milvus2-sdk-node",
+   "github.com/milvus-io/*",
+   "*milvusdb/milvus",
+   "langchain-milvus"
+  ],
+  "imports": [
+   "^\\s*(?:from\\s+pymilvus(?:\\.[\\w.]+)?\\s+import\\b|import\\s+pymilvus(?:\\.[\\w.]+)?\\b)",
+   "(?:\\bfrom\\s+|\\brequire\\(\\s*|\\bimport\\(\\s*|^\\s*import\\s+)['\\\"]@zilliz/milvus2\\-sdk\\-node(?:/[^'\\\"\\s]*)?['\\\"]"
+  ],
+  "hints": [
+   "@zilliz/milvus2-sdk-node",
+   "pymilvus"
+  ]
+ },
+ {
+  "id": "pgvector",
+  "category": "vector_store",
+  "label": "pgvector (Postgres vectors)",
+  "deps": [
+   "pgvector",
+   "pgvector-python",
+   "github.com/pgvector/pgvector-go*",
+   "pgvecto-rs",
+   "*pgvector/pgvector",
+   "*ankane/pgvector"
+  ],
+  "imports": [
+   "^\\s*(?:from\\s+pgvector(?:\\.[\\w.]+)?\\s+import\\b|import\\s+pgvector(?:\\.[\\w.]+)?\\b)",
+   "(?:\\bfrom\\s+|\\brequire\\(\\s*|\\bimport\\(\\s*|^\\s*import\\s+)['\\\"]pgvector(?:/[^'\\\"\\s]*)?['\\\"]"
+  ],
+  "text": [
+   "CREATE\\s+EXTENSION\\s+(?:IF\\s+NOT\\s+EXISTS\\s+)?\\\"?vector\\\"?|\\bvector\\(\\d+\\)"
+  ],
+  "hints": [
+   "pgvector",
+   "vector"
+  ]
+ },
+ {
+  "id": "pinecone",
+  "category": "vector_store",
+  "label": "Pinecone",
+  "deps": [
+   "pinecone",
+   "pinecone-client",
+   "@pinecone-database/pinecone",
+   "langchain-pinecone"
+  ],
+  "imports": [
+   "^\\s*(?:from\\s+pinecone(?:\\.[\\w.]+)?\\s+import\\b|import\\s+pinecone(?:\\.[\\w.]+)?\\b)",
+   "(?:\\bfrom\\s+|\\brequire\\(\\s*|\\bimport\\(\\s*|^\\s*import\\s+)['\\\"]@pinecone\\-database/pinecone(?:/[^'\\\"\\s]*)?['\\\"]"
+  ],
+  "hints": [
+   "@pinecone-database/pinecone",
+   "pinecone"
+  ]
+ },
+ {
+  "id": "qdrant",
+  "category": "vector_store",
+  "label": "Qdrant",
+  "deps": [
+   "qdrant-client",
+   "@qdrant/*",
+   "github.com/qdrant/go-client*",
+   "langchain-qdrant",
+   "*qdrant/qdrant",
+   "fastembed-qdrant"
+  ],
+  "imports": [
+   "^\\s*(?:from\\s+qdrant_client(?:\\.[\\w.]+)?\\s+import\\b|import\\s+qdrant_client(?:\\.[\\w.]+)?\\b)",
+   "(?:\\bfrom\\s+|\\brequire\\(\\s*|\\bimport\\(\\s*|^\\s*import\\s+)['\\\"]@qdrant/js\\-client\\-rest(?:/[^'\\\"\\s]*)?['\\\"]"
+  ],
+  "hints": [
+   "@qdrant/js-client-rest",
+   "qdrant_client"
+  ]
+ },
+ {
+  "id": "sqlite-vec",
+  "category": "vector_store",
+  "label": "sqlite-vec / sqlite-vss",
+  "deps": [
+   "sqlite-vec",
+   "sqlite-vss",
+   "sqlite_vss"
+  ],
+  "imports": [
+   "^\\s*(?:from\\s+sqlite_vec(?:\\.[\\w.]+)?\\s+import\\b|import\\s+sqlite_vec(?:\\.[\\w.]+)?\\b)",
+   "(?:\\bfrom\\s+|\\brequire\\(\\s*|\\bimport\\(\\s*|^\\s*import\\s+)['\\\"]sqlite\\-vec(?:/[^'\\\"\\s]*)?['\\\"]"
+  ],
+  "hints": [
+   "sqlite-vec",
+   "sqlite_vec"
+  ]
+ },
+ {
+  "id": "weaviate",
+  "category": "vector_store",
+  "label": "Weaviate",
+  "deps": [
+   "weaviate-client",
+   "weaviate",
+   "github.com/weaviate/*",
+   "langchain-weaviate",
+   "*semitechnologies/weaviate",
+   "*weaviate/weaviate"
+  ],
+  "imports": [
+   "^\\s*(?:from\\s+weaviate(?:\\.[\\w.]+)?\\s+import\\b|import\\s+weaviate(?:\\.[\\w.]+)?\\b)",
+   "(?:\\bfrom\\s+|\\brequire\\(\\s*|\\bimport\\(\\s*|^\\s*import\\s+)['\\\"]weaviate\\-client(?:/[^'\\\"\\s]*)?['\\\"]"
+  ],
+  "hints": [
+   "weaviate",
+   "weaviate-client"
+  ]
+ }
+]
