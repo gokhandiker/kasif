@@ -10,6 +10,7 @@ INTERVALS = {1: 1, 2: 3, 3: 7, 4: 14, 5: 30}
 ID_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 MAX_ID = 60
 MAX_EVIDENCE = 400
+MAX_BACKGROUND = 600
 
 
 def valid_id(concept_id):
@@ -130,6 +131,23 @@ def review(concept_id, *, correct, evidence=None, today=None, home=None):
     save(profile, home)
     return {"concept": concept_id, "result": "correct" if correct else "wrong",
             **profile["concepts"][concept_id]}
+
+
+def background(text=None, clear=False, home=None):
+    """The user's background (one short paragraph) used for analogies; set, clear or read it."""
+    profile = load(home)
+    if clear:
+        profile.pop("background", None)
+        save(profile, home)
+    elif text is not None:
+        text = " ".join(text.split())
+        if not text:
+            raise UsageError("background text is empty")
+        if len(text) > MAX_BACKGROUND:
+            raise UsageError(f"background is longer than {MAX_BACKGROUND} characters")
+        profile["background"] = text
+        save(profile, home)
+    return {"background": profile.get("background", "")}
 
 
 def due_list(today=None, home=None):

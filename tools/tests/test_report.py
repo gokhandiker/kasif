@@ -302,7 +302,7 @@ class DiffQueueTest(ReportBase):
         self.assertIn("Extra", d["headings_added"])
         self.assertTrue(Path(b["dir"], "changes.md").is_file())
 
-    def test_queue_ranks_detections_then_glossary_and_filters_profile(self):
+    def test_queue_ranks_glossary_then_detections_and_filters_profile(self):
         res = self.open()
         sig_path = Path(res["dir"], "signals.json")
         sig = json.loads(sig_path.read_text())
@@ -316,13 +316,11 @@ class DiffQueueTest(ReportBase):
         profile.set_level("c-three", "can_explain", evidence="e", new=True, home=self.home)
         q = report.build_queue(res["dir"], self.home)["queue"]
         ids = [i["id"] for i in q]
-        self.assertEqual(ids[:2], ["b-two", "a-one"])
+        self.assertEqual(ids[:2], ["mcp", "leitner-box"])
+        self.assertEqual([i["source"] for i in q][:2], ["glossary", "glossary"])
+        self.assertEqual(ids[2:4], ["b-two", "a-one"])
         self.assertNotIn("c-three", ids)
-        self.assertIn("mcp", ids[2:] + ["mcp"])
-        self.assertIn("leitner-box", ids)
-        self.assertEqual([i["source"] for i in q][:2], ["detection", "detection"])
-        self.assertEqual(q[-1]["source"], "glossary")
-
+        self.assertEqual(q[-1]["source"], "detection")
 
 if __name__ == "__main__":
     unittest.main()

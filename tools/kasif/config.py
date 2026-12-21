@@ -18,10 +18,11 @@ INT_RANGES = {
     "codemap_max_files": (10, 5000),
 }
 BOOL_KEYS = ("github_api",)
-KEYS = ("language", "default_depth") + tuple(INT_RANGES) + BOOL_KEYS
+PAGE_LANGUAGES = ("auto",) + LANGUAGES
+KEYS = ("language", "page_language", "default_depth") + tuple(INT_RANGES) + BOOL_KEYS
 
 FALLBACK = {
-    "language": "en", "default_depth": "report", "max_analysts": 4,
+    "language": "en", "page_language": "auto", "default_depth": "report", "max_analysts": 4,
     "clone_timeout_s": 300, "max_repo_mb": 500, "codemap_max_files": 400,
     "github_api": True,
 }
@@ -71,6 +72,9 @@ def _valid(key, val):
     if key == "language":
         if val in LANGUAGES:
             return val
+    elif key == "page_language":
+        if val in PAGE_LANGUAGES:
+            return val
     elif key == "default_depth":
         if val in DEPTHS:
             return val
@@ -106,12 +110,22 @@ def load(home=None, warnings=None):
     return cfg
 
 
+def page_language(cfg):
+    """Language of the HTML page: page_language, or the report language when it is 'auto'."""
+    lang = cfg.get("page_language", "auto")
+    return cfg["language"] if lang == "auto" else lang
+
+
 def parse_value(key, raw):
     if key not in KEYS:
         raise UsageError(f"unknown config key '{key}' (valid: {', '.join(KEYS)})")
     if key == "language":
         if raw not in LANGUAGES:
             raise UsageError(f"language must be one of {', '.join(LANGUAGES)}")
+        return raw
+    if key == "page_language":
+        if raw not in PAGE_LANGUAGES:
+            raise UsageError(f"page_language must be one of {', '.join(PAGE_LANGUAGES)}")
         return raw
     if key == "default_depth":
         if raw not in DEPTHS:

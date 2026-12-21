@@ -35,11 +35,17 @@ def build_parser():
     o = sub.add_parser("open")
     o.add_argument("--slug", required=True)
     o.add_argument("--depth", choices=list(cfgmod.DEPTHS))
-    for name in ("check", "diff", "queue"):
+    for name in ("check", "diff", "queue", "history"):
         x = sub.add_parser(name)
         x.add_argument("--dir", required=True)
     ls = sub.add_parser("list")
     ls.add_argument("--slug")
+    lib = sub.add_parser("library")
+    lib.add_argument("--open", action="store_true", help="open the page in the default browser")
+    pb = sub.add_parser("publish")
+    pb.add_argument("--dir", required=True)
+    pb.add_argument("--lang", choices=["en", "tr"])
+    pb.add_argument("--open", action="store_true", help="open the page in the default browser")
     pr = sub.add_parser("profile")
     psub = pr.add_subparsers(dest="action", required=True)
     pg = psub.add_parser("get")
@@ -58,6 +64,10 @@ def build_parser():
     g.add_argument("--wrong", action="store_true")
     rv.add_argument("--evidence")
     rv.add_argument("--today", help=argparse.SUPPRESS)
+    bg = psub.add_parser("background")
+    bgx = bg.add_mutually_exclusive_group()
+    bgx.add_argument("--set", dest="text")
+    bgx.add_argument("--clear", action="store_true")
     pd = psub.add_parser("due")
     pd.add_argument("--today", help=argparse.SUPPRESS)
     lb = sub.add_parser("lab")
@@ -96,6 +106,25 @@ def run(args):
         return rep.diff_report(args.dir, home), 0
     if cmd == "list":
         return rep.list_reports(args.slug, home), 0
+    if cmd == "library":
+        from kasif import library as libmod
+        res = libmod.build(home)
+        if args.open:
+            res["opened"] = libmod.open_in_browser(res["path"])
+        return res, 0
+    if cmd == "history":
+        from kasif import history as histmod
+        return histmod.build(args.dir, home), 0
+    if cmd == "publish":
+        from kasif import library as libmod
+        from kasif import publish as pubmod
+        res = pubmod.publish(args.dir, args.lang, home)
+        if not res["ok"]:
+            return res, 1
+        res["library"] = libmod.build(home)["path"]
+        if args.open:
+            res["opened"] = libmod.open_in_browser(res["path"])
+        return res, 0
     if cmd == "queue":
         return rep.build_queue(args.dir, home), 0
     if cmd == "lab":
@@ -106,6 +135,8 @@ def run(args):
         if args.action == "review":
             return profmod.review(args.concept, correct=args.correct, evidence=args.evidence,
                                   today=args.today, home=home), 0
+        if args.action == "background":
+            return profmod.background(args.text, args.clear, home), 0
         if args.action == "due":
             return profmod.due_list(args.today, home), 0
         return profmod.set_level(args.concept, args.level, evidence=args.evidence, new=args.new,

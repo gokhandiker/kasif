@@ -677,12 +677,6 @@ def build_queue(rdir, home=None):
         items.append({"id": cid, "label": label, "category": category, "source": source,
                       "evidence_count": count, "level": level, "summary": summary})
 
-    dets = sorted(signals.get("detections", []),
-                  key=lambda d: (-len(d.get("evidence", [])), d.get("id", "")))
-    for d in dets:
-        c = concepts.get(d["id"], {})
-        add(d["id"], c.get("label") or d.get("label") or d["id"], c.get("category") or d.get("category"),
-            "detection", len(d.get("evidence", [])), c.get("summary"))
     rp = rdir / "report.md"
     if rp.is_file():
         hmap = _heading_map(set(HEADINGS))
@@ -694,6 +688,14 @@ def build_queue(rdir, home=None):
                 continue
             c = concepts.get(cid, {})
             add(cid, c.get("label") or term, c.get("category"), "glossary", 0, c.get("summary"))
+    # The glossary is ordered by how central a concept is to this project; detections follow,
+    # most evidence first (a test runner seen in many files is rarely what to learn first).
+    dets = sorted(signals.get("detections", []),
+                  key=lambda d: (-len(d.get("evidence", [])), d.get("id", "")))
+    for d in dets:
+        c = concepts.get(d["id"], {})
+        add(d["id"], c.get("label") or d.get("label") or d["id"], c.get("category") or d.get("category"),
+            "detection", len(d.get("evidence", [])), c.get("summary"))
     return {"queue": items}
 
 

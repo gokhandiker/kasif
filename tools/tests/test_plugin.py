@@ -55,7 +55,7 @@ class WriterHeadingsTests(unittest.TestCase):
 
 class AgentToolTests(unittest.TestCase):
     def test_writer_and_scout_cannot_write(self):
-        for name in ("writer", "scout", "analyst"):
+        for name in ("writer", "scout", "analyst", "editor"):
             tools = frontmatter(ROOT / "agents" / f"{name}.md")["tools"]
             self.assertNotIn("Write", tools, name)
             self.assertNotIn("Edit", tools, name)
@@ -64,7 +64,7 @@ class AgentToolTests(unittest.TestCase):
 class SkillPermissionTests(unittest.TestCase):
     def test_bash_permissions_are_pinned_to_the_plugin_script(self):
         pinned = 'Bash(kasif *)'
-        for skill in ("explore", "learn", "profile", "config"):
+        for skill in ("explore", "learn", "profile", "config", "library", "publish"):
             allowed = frontmatter(ROOT / "skills" / skill / "SKILL.md")["allowed-tools"]
             self.assertIn(pinned, allowed, skill)
             bash = re.findall(r"Bash\([^)]*\)", allowed)

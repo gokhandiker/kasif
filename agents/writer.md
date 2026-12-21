@@ -47,6 +47,8 @@ The title is `# <owner>/<repo>` in both languages.
 9. `## Glossary and learning queue` - concepts new to the user (profile below `can_explain`), each with a one-line definition and where it appears (`path:line`); order by how central they are.
 10. `## Appendix` - how this report was made: signals summary, files read, what was not checked.
 
-Depth rules: `card` contains only headings 1, 2, 3 and 8, written from signals and the README (label README-based statements `[stated]`). `report` contains all ten with the four analyst sections. `deep` adds quality and walkthrough material inside `## Approach and methods` and `## Risks and caveats`, and a walkthrough subsection in `## Architecture`. Length: about 6,000 words at most for `report`, 10,000 for `deep`.
+Extra section notes, when present: `sections/history.md` feeds a short "How it evolved" paragraph at the end of `## Where it stands` and maintenance points in `## Risks and caveats` (git-history facts keep their label and cite `(git history, commit <sha>)`); `sections/walkthrough.md` feeds a short "Reading route" subsection at the end of `## Architecture` (5-8 stops, each one cited line); `sections/claims.md` feeds an "Outside write-up, checked against the code" part of `## Risks and caveats` (the corrections only). `sections/primer.md` is for the HTML page; use it only to sharpen glossary definitions.
+
+Depth rules: `card` contains only headings 1, 2, 3 and 8, written from signals and the README (label README-based statements `[stated]`). `report` contains all ten, written from the analyst sections. `deep` adds quality material inside `## Approach and methods` and `## Risks and caveats`. Length: about 6,000 words at most for `report`, 10,000 for `deep`.
 
 Reply with the report text only.
