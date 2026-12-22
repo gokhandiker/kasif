@@ -21,7 +21,9 @@ kaşif ("explorer") is a Claude Code plugin that explains an open-source project
 
 Depths: `card` (status and basics from signals), `report` (default), `deep` (adds a quality section).
 
-Then it builds a visual page, `report.<lang>.html`, that you open in the browser: a 30-second summary, the core problem, technologies explained from zero with analogies from your own background (and where each analogy breaks), a layered architecture diagram and the request path, deep dives into what makes the project distinctive, how it evolved (from its git history), an optional check of an outside write-up against the code (`--compare`), a reading route through the source, peers, risks, a learning path, check questions and a glossary. Every statement keeps its label, and every `path:line` links to that line at the pinned commit. `/kasif:library` lists all past reports on one page so you can go back and read them again.
+Then it writes an article, `article.<lang>.html`, and opens it in the browser: a five-minute plain read on what the project does, the problem it solves, how its core works, what the team built itself, what it reused, and whether it is worth using. The article has no labels or citations in the text; its sources are listed at the end, checked against the pinned commit, and the full labelled report is one click away.
+
+The articles form a small site on your disk, called The Logbook (in Turkish, Seyir Defteri; rename it with `/kasif:config site_name <name>`). Every article has a searchable side list of your past explorations, and `/kasif:library` opens the front page.
 
 ## Design
 
@@ -51,19 +53,19 @@ Python 3.10 or newer and git. Optional: `gh` for richer GitHub data (stars, topi
 | Command | What it does |
 |---|---|
 | `/kasif:explore <repo> [--ref <branch\|tag>] [--depth card\|report\|deep] [--compare <path>]` | Explore a repository (`owner/repo`, https git URL, or absolute local path); `--compare` checks a write-up about it against the code |
-| `/kasif:publish [report dir \| owner/repo] [--lang en\|tr]` | Build or rebuild the visual page of a report (older reports too) |
-| `/kasif:library` | Every past report on one page |
+| `/kasif:publish [report dir \| owner/repo] [--lang en\|tr]` | Write or rewrite the article of a report (older reports too) |
+| `/kasif:library` | Open the site: every past exploration |
 | `/kasif:learn [concept]` | Learn one concept: anchor in the repo, general idea, runnable example, one question |
 | `/kasif:profile [list\|set <concept> <level>\|review\|background [text]]` | Knowledge levels, spaced reviews, and your background for analogies |
 | `/kasif:config [key value]` | Show or change settings |
 
 ## Settings
 
-`language` (`en` or `tr`, the report), `page_language` (`auto`, `en` or `tr`, the HTML page; `auto` follows `language`), `default_depth`, `max_analysts`, `clone_timeout_s`, `max_repo_mb`, `codemap_max_files`, `github_api`. Change them with `/kasif:config`.
+`language` (`en` or `tr`, the report), `page_language` (`auto`, `en` or `tr`, the articles and the site; `auto` follows `language`), `site_name`, `default_depth`, `max_analysts`, `clone_timeout_s`, `max_repo_mb`, `codemap_max_files`, `github_api`. Change them with `/kasif:config`.
 
 ## Data home
 
-Everything lives in `~/.kasif/` (override with `KASIF_HOME`): `config.json`, `profile.json`, `repos/` (clones), `reports/<host>__<owner>__<repo>/<date>-<sha8>/`, and `lab/<concept>/` (learning examples), and `library.html`. A report folder also holds `history.md` (git digest), `page.<lang>.json` and `report.<lang>.html`. Detection rules and the concept list ship with the plugin; to add or override some, put a `signals.json` or `concepts.json` in the data home (merged by id, yours wins). Nothing is written inside the explored repository or your working directory.
+Everything lives in `~/.kasif/` (override with `KASIF_HOME`): `config.json`, `profile.json`, `repos/` (clones), `reports/<host>__<owner>__<repo>/<date>-<sha8>/`, and `lab/<concept>/` (learning examples), and `library.html`. A report folder also holds `history.md` (git digest), `article.<lang>.json` and `article.<lang>.html` (reports made with 0.2 may also hold the long page, `page.<lang>.json` and `report.<lang>.html`). Detection rules and the concept list ship with the plugin; to add or override some, put a `signals.json` or `concepts.json` in the data home (merged by id, yours wins). Nothing is written inside the explored repository or your working directory.
 
 ## Knowledge profile
 

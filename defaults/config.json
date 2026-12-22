@@ -1,6 +1,7 @@
 {
   "language": "en",
   "page_language": "auto",
+  "site_name": "",
   "default_depth": "report",
   "max_analysts": 4,
   "clone_timeout_s": 300,

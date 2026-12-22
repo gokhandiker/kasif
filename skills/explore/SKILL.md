@@ -1,6 +1,6 @@
 ---
 name: explore
-description: Explore an open-source repository and explain it - what it does, technologies and protocols, architecture, methods, what is original, where it stands, how it evolved - as a labelled, cited report pinned to a commit, plus a visual HTML page with a from-zero learning layer. Use when the user says "/kasif:explore <repo>", "explore this repo", "explain this GitHub project".
+description: Explore an open-source repository and explain it - what it does, technologies and protocols, architecture, methods, what is original, where it stands, how it evolved - as a labelled, cited report pinned to a commit, plus a short, plain article on the user's own site of past explorations. Use when the user says "/kasif:explore <repo>", "explore this repo", "explain this GitHub project".
 argument-hint: "<owner/repo | https git URL | absolute local path> [--ref <branch|tag>] [--depth card|report|deep] [--compare <absolute path of a write-up>]"
 allowed-tools: Bash(kasif *), Read, Write, Agent, SendMessage, AskUserQuestion
 ---
@@ -56,17 +56,16 @@ kaşif writes reports under its data home (`~/.kasif`, or `KASIF_HOME`). Claude 
    For `card` depth say: "card depth: no section notes exist; write headings 1, 2, 3 and 8 from signals and the README only."
 8. **Check.** `kasif check --dir '<report dir>'`. On errors send them once to the same writer (SendMessage, or a fresh `kasif:writer` call with the same brief plus the errors and "fix only these; return the full corrected report.md"), save the reply over `report.md`, then check again. If errors remain, show them and stop; do not present the report as finished.
 9. **Diff.** If a previous report dir exists: `kasif diff --dir '<report dir>'`.
-10. **Page** (skip for `card`). One `kasif:editor` call:
+10. **Article** (skip for `card`). One `kasif:editor` call:
    ```
-   Build the page. You cannot write files: return the page JSON only.
+   Write the article. You cannot write files: return the article JSON only.
    Page language: <page language>
    Report dir: <report dir>
    Input files (read exactly these): report.md, meta.json, positioning.md, history.md, sections/<id>.md for each saved section
    User background: <background, or "none given">
-   First concept to learn: <id of the first entry of `kasif queue --dir '<report dir>'`>
    ```
-   Save the reply unchanged with the Write tool to `<report dir>/page.<page language>.json`, then run `kasif publish --dir '<report dir>' --lang <page language> --open`. It verifies every citation against the pinned commit, renders `report.<page language>.html`, rebuilds the library page and opens the page. If it returns `ok: false`, send the errors once to the same editor ("fix only these; return the full corrected JSON"), save the reply over the JSON and publish again. If errors remain, show them: the report stands, only the page is missing.
-11. **Present** in the configured language (Turkish keeps technical terms in English, as in the page): the card (status line first), a 5-line summary, what changed since the previous report if any, the top 5 of `kasif queue --dir '<report dir>'`, and on their own lines the report path, the page path and the library page path (`library` in the publish result; for `card` run `kasif library`). Offer `/kasif:learn <first concept>`.
+   Save the reply unchanged with the Write tool to `<report dir>/article.<page language>.json`, then run `kasif publish --dir '<report dir>' --lang <page language> --open`. It verifies the sources against the pinned commit, renders `article.<page language>.html`, rebuilds the front page and the side list of every older article, and opens the article. If it returns `ok: false`, send the errors once to the same editor ("fix only these; return the full corrected JSON"), save the reply over the JSON and publish again. If errors remain, show them: the report stands, only the article is missing.
+11. **Present** in the configured language (Turkish keeps technical terms in English, as in the page): the card (status line first), a 5-line summary, what changed since the previous report if any, the top 5 of `kasif queue --dir '<report dir>'`, and on their own lines the article path, the report path and the front page path (`library` in the publish result; for `card` run `kasif library`). Offer `/kasif:learn <first concept>`.
 
 ## Rules
 

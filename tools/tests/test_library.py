@@ -8,7 +8,7 @@ from unittest import mock
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from kasif import library  # noqa: E402
+from kasif import config, library  # noqa: E402
 
 SHA = "0123456789abcdef0123456789abcdef01234567"
 
@@ -79,9 +79,7 @@ class LibraryTests(unittest.TestCase):
         self.assertNotIn("<script>alert(1)</script>", page)
         self.assertIn("&lt;script&gt;", page)
         self.assertIn('href="reports/github.com__acme__widget/2026-12-05-01234567/report.tr.html"', page)
-        self.assertIn('href="reports/github.com__acme__widget/2026-12-05-01234567/report.md"', page)
-        self.assertIn("kaşif kütüphanesi", page)
-        self.assertIn(SHA[:8], page)
+        self.assertIn("Seyir Defteri", page)
 
     def test_ignores_foreign_dirs_and_files(self):
         make_run(self.home, "github.com__acme__widget", "2026-12-05-01234567", "2026-12-05T10:00:00+00:00",
@@ -101,6 +99,41 @@ class LibraryTests(unittest.TestCase):
         make_run(self.home, "github.com__acme__widget", "2026-12-05-01234567", "2026-12-05T10:00:00+00:00")
         res = library.build(self.home)
         self.assertEqual((res["repos"], res["reports"]), (1, 1))
+
+    def article(self, key, name, created, title):
+        d = make_run(self.home, key, name, created)
+        (d / "article.tr.json").write_text(json.dumps({"project": title, "topic": "Araç", "title": title + ": <b>x</b>",
+                                                       "dek": "Kısa."}), encoding="utf-8")
+        (d / "article.tr.html").write_text(library.shell("tr", title, "", "<p>gövde</p>"), encoding="utf-8")
+        return d / "article.tr.html"
+
+    def test_every_article_lists_the_others_and_marks_itself(self):
+        config.set_value("page_language", "tr", self.home)
+        old = self.article("github.com__acme__widget", "2026-12-01-01234567", "2026-12-01T10:00:00+00:00", "Widget")
+        library.build(self.home)
+        self.assertNotIn("Thing", old.read_text(encoding="utf-8"))
+        self.article("github.com__other__thing", "2026-12-05-01234567", "2026-12-05T10:00:00+00:00", "Thing")
+        res = library.build(self.home)
+        self.assertEqual((res["articles"], res["site"]), (2, "Seyir Defteri"))
+        text = old.read_text(encoding="utf-8")
+        other = "../../../reports/github.com__other__thing/2026-12-05-01234567/article.tr.html"
+        self.assertIn(f'href="{other}"', text)
+        self.assertTrue((old.parent / other).resolve().is_file())
+        self.assertEqual(text.count("aria-current"), 2)  # one in the stylesheet, one on this article
+        self.assertLess(text.index("Thing"), text.index("Widget</b>"))
+        self.assertIn("<p>gövde</p>", text)
+        library.build(self.home)
+        self.assertEqual(old.read_text(encoding="utf-8"), text)
+
+    def test_front_page_uses_article_title_escaped_and_site_name(self):
+        config.set_value("page_language", "tr", self.home)
+        config.set_value("site_name", "Benim Site", self.home)
+        self.article("github.com__acme__widget", "2026-12-01-01234567", "2026-12-01T10:00:00+00:00", "Widget")
+        make_run(self.home, "github.com__acme__widget", "2026-11-01-01234567", "2026-11-01T10:00:00+00:00")
+        page = Path(library.build(self.home)["path"]).read_text(encoding="utf-8")
+        self.assertIn("<h1>Benim Site</h1>", page)
+        self.assertIn("Widget: &lt;b&gt;x&lt;/b&gt;", page)
+        self.assertIn('href="reports/github.com__acme__widget/2026-11-01-01234567/report.md"', page)
 
     def test_open_uses_argv_without_shell(self):
         with mock.patch.object(library.subprocess, "run") as run:

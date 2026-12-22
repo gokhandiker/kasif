@@ -45,6 +45,8 @@ def build_parser():
     pb = sub.add_parser("publish")
     pb.add_argument("--dir", required=True)
     pb.add_argument("--lang", choices=["en", "tr"])
+    pb.add_argument("--format", choices=["article", "page"], default="article",
+                    help="article (default) or the long evidence page of older reports (page.<lang>.json)")
     pb.add_argument("--open", action="store_true", help="open the page in the default browser")
     pr = sub.add_parser("profile")
     psub = pr.add_subparsers(dest="action", required=True)
@@ -117,7 +119,10 @@ def run(args):
         return histmod.build(args.dir, home), 0
     if cmd == "publish":
         from kasif import library as libmod
-        from kasif import publish as pubmod
+        if args.format == "article":
+            from kasif import article as pubmod
+        else:
+            from kasif import publish as pubmod
         res = pubmod.publish(args.dir, args.lang, home)
         if not res["ok"]:
             return res, 1

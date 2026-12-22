@@ -1,7 +1,7 @@
 {
   "name": "kasif",
-  "version": "0.2.1",
-  "description": "Explorer for open-source projects: explains what a repository does, its technologies and protocols, architecture, methods and originality as a labelled, cited report and a visual page with a from-zero learning layer, keeps a library of past scans, then teaches unfamiliar concepts by conversation.",
+  "version": "0.3.0",
+  "description": "Explorer for open-source projects: explains what a repository does, its technologies and protocols, architecture, methods and originality as a labelled, cited report and a short, plain article, keeps all articles as a small local site, then teaches unfamiliar concepts by conversation.",
   "author": {
     "name": "gokhandiker"
   },

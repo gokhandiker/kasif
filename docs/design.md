@@ -27,11 +27,11 @@ skills/publish/SKILL.md     /kasif:publish [report dir | owner/repo] [--lang en|
 agents/analyst.md           read-only section analyst (Read, Grep, Glob; sonnet)
 agents/scout.md             positioning: peers, activity, papers; returns positioning.md text (WebSearch, WebFetch, Read; sonnet)
 agents/writer.md            returns report.md text from signals + section notes, with the en/tr heading table (Read; opus)
-agents/editor.md            returns page.<lang>.json (the visual page content) from the checked report and notes (Read; opus)
+agents/editor.md            returns article.<lang>.json (the article) from the checked report and notes (Read; opus)
 tools/kasif.py              CLI entry: python3 tools/kasif.py <command>
 bin/kasif                   the same CLI on PATH while the plugin is enabled (skills call `kasif <command>`)
-tools/kasif/__init__.py, config.py, fetch.py, signals.py, codemap.py, report.py, profile.py, history.py, publish.py, library.py
-tools/kasif/assets/page.css, page.js   the page's only style and behaviour (no data in the script)
+tools/kasif/__init__.py, config.py, fetch.py, signals.py, codemap.py, report.py, profile.py, history.py, article.py, publish.py, library.py
+tools/kasif/assets/site.css            the site's style; page.css, page.js belong to the long page
 tools/tests/                unittest, fixtures as small fake repos written in temp dirs
 defaults/config.json, defaults/signals.json, defaults/concepts.json   (rules and concepts always load from the plugin)
 docs/design.md, README.md, LICENSE, .gitignore
@@ -46,14 +46,14 @@ signals.json, concepts.json           optional: extra/overriding detection rules
 repos/<host>__<owner>__<repo>/        clone (outside any working directory); repos/<slug>.json is its registry record
 reports/<host>__<owner>__<repo>/<YYYY-MM-DD>-<sha8>/
     meta.json  signals.json  codemap.md  toc.json  history.md  history.json  external.md (optional)
-    sections/<id>.md  positioning.md  report.md  page.<lang>.json  report.<lang>.html
+    sections/<id>.md  positioning.md  report.md  article.<lang>.json  article.<lang>.html
 library.html                            every report on one page (rebuilt by `library` and `publish`)
 lab/<concept-id>/                       learning examples
 ```
 
 `config.json`:
 ```json
-{"language": "en", "page_language": "auto", "default_depth": "report", "max_analysts": 4,
+{"language": "en", "page_language": "auto", "site_name": "", "default_depth": "report", "max_analysts": 4,
  "clone_timeout_s": 300, "max_repo_mb": 500, "codemap_max_files": 400,
  "github_api": true}
 ```
@@ -81,8 +81,8 @@ JSON on stdout; exit 0 ok, 1 failed check, 2 usage, 3 blocked (network/clone/aut
 | `queue --dir REPORT_DIR` | the learning queue: concepts found in signals and in `report.md`'s glossary that are below `can_explain` in the profile, ordered by how central they are |
 | `lab --concept ID` | create `lab/<id>/` and print its path (the learn skill writes examples there) |
 | `history --dir REPORT_DIR` | git digest of the clone up to the pinned sha (commits and trees only, hardened git, no blobs): commits per month, authorship shares without names, directories created and removed (two levels deep, grouped by commit), large removals, milestone-like commits. Commit subjects are sanitised (control and bidi characters, backticks and pipes removed, truncated). Writes `history.md` and `history.json` |
-| `publish --dir REPORT_DIR [--lang en\|tr] [--open]` | render `page.<lang>.json` to `report.<lang>.html` (see Page), rebuild `library.html`; `{ok: false, errors}` and exit 1 when the page does not validate |
-| `library [--open]` | write `library.html`: every report, newest first, with summary, card, and links to `report.md` and the HTML pages |
+| `publish --dir REPORT_DIR [--lang en\|tr] [--format article\|page] [--open]` | render `article.<lang>.json` to `article.<lang>.html`, then rebuild the site; `{ok: false, errors}` and exit 1 when it does not validate |
+| `library [--open]` | rebuild the site: front page `library.html` and the side list of every article |
 | `profile background [--set TEXT \| --clear]` | the user's background (one line, ≤ 600 chars) used for analogies |
 
 ## Safe fetch
@@ -166,9 +166,18 @@ Headings (exact, in this order; the language setting translates headings via a f
 10. `## Appendix` — how this report was made (signals summary, files read, what was not checked).
 `card` depth contains only 1, 2, 3 and 8.
 
-## Page (`publish`)
+## Article and site (`publish`)
 
-The editor agent returns `page.<lang>.json`: a hero and up to 20 sections, each a list of typed blocks (`p`, `h3`, `list`, `tldr`, `callout`, `cards`, `steps`, `layers`, `pipeline`, `table`, `primer`, `timeline`, `bars`, `claims`, `route`, `quiz`, `glossary`, `code`, `image`). Text fields allow four markups only: `[observed]`/`[stated]`/`[inferred]`, backticked repo citations, `[text](https://…)` links and `**bold**`. `publish` escapes every string, verifies every path-like backtick span against the pinned tree with the same rules as `check` (path exists, line range fits; a bare file name fails), links citations to the host at the pinned sha (GitHub, GitLab, Codeberg; plain text otherwise), embeds repo images (png/jpg/gif/webp/svg, checked by content, ≤ 3 MB each) as data URIs, and writes one self-contained file with a Content-Security-Policy that allows no network loads. Any error rejects the whole page. Section order and ids are set by the editor's prompt: summary, problem, primer, architecture, deep dives, methods, history, claims (only with an outside write-up), reading route, peers, risks, learn.
+The editor agent returns `article.<lang>.json`: project, topic, title, dek, up to 12 sections of typed blocks (`p`, `h3`, `list`, `table`, `flow`, `code`, `image`) and up to 10 `sources`. `article.py` shares escaping, block rendering and citation checks with the long page. It rejects evidence labels, repository paths in the text and more than 1,500 words; `sources` are verified against the pinned tree. The article states its evidence at the end because the user reads it to understand; `report.md` stays the labelled record and is linked.
+
+The site (`library.py`) is the front page `library.html` plus a side list on every article: one entry per project, its newest article, else its long page or `report.md`. The list sits between two markers in each article; `build` rewrites it in all of them, so old articles list new ones. Pages load nothing from the network or from each other. `site_name` renames the site.
+
+## Long page (`publish --format page`)
+
+Reports made with 0.2 have a long evidence page. It is no longer written; the renderer remains so those pages can be rebuilt.
+
+
+`page.<lang>.json` holds a hero and up to 20 sections, each a list of typed blocks (`p`, `h3`, `list`, `tldr`, `callout`, `cards`, `steps`, `layers`, `pipeline`, `table`, `primer`, `timeline`, `bars`, `claims`, `route`, `quiz`, `glossary`, `code`, `image`). Text fields allow four markups only: `[observed]`/`[stated]`/`[inferred]`, backticked repo citations, `[text](https://…)` links and `**bold**`. `publish` escapes every string, verifies every path-like backtick span against the pinned tree with the same rules as `check` (path exists, line range fits; a bare file name fails), links citations to the host at the pinned sha (GitHub, GitLab, Codeberg; plain text otherwise), embeds repo images (png/jpg/gif/webp/svg, checked by content, ≤ 3 MB each) as data URIs, and writes one self-contained file with a Content-Security-Policy that allows no network loads. Any error rejects the whole page. Section order and ids are set by the editor's prompt: summary, problem, primer, architecture, deep dives, methods, history, claims (only with an outside write-up), reading route, peers, risks, learn.
 
 ## Checks (`check`)
 
@@ -187,16 +196,16 @@ Citations: the set of paths is read once with `git ls-tree -r --name-only <sha>`
 - **profile**: list levels, set a level the user states (`heard`/`used` allowed on the user's word; `can_explain` only after a correct explanation), show due reviews and run one review question each, recording it with `profile review`.
 - **Permissions**: skills call only `kasif` (from the plugin's `bin/`) and grant `Bash(kasif *)`. A skill's grant does not reliably cover calls made after it starts agents, and file writes are checked against `Edit` rules a plugin cannot grant, so the README asks the user to add `Bash(kasif *)` and `Edit(~/.kasif/**)` once to their settings. No other Bash permission is granted.
 - **config**: show/set validated keys.
-- **explore** (0.2): after `open`, `history` writes the git digest; sections are `purpose`, `architecture`, `methods`, `originality`, `history`, `walkthrough` (reading route), `primer` (technologies from zero with analogies from the user's background), `claims` (only when the user gives an outside write-up, saved as `external.md`), and `quality` for `deep`. After the check, the editor writes the page JSON and `publish --open` renders it. If the profile has no background, the skill asks once.
-- **publish**: (re)build the page of any report, in any page language.
-- **library**: rebuild and open `library.html`.
+- **explore** (0.2): after `open`, `history` writes the git digest; sections are `purpose`, `architecture`, `methods`, `originality`, `history`, `walkthrough` (reading route), `primer` (technologies from zero with analogies from the user's background), `claims` (only when the user gives an outside write-up, saved as `external.md`), and `quality` for `deep`. After the check, the editor writes the article JSON and `publish --open` renders it. If the profile has no background, the skill asks once.
+- **publish**: (re)write the article of any report, in any page language.
+- **library**: rebuild the site and open its front page.
 
 ## Agents
 
 - **analyst** (sonnet, Read/Grep/Glob only): reads its toc files first, may follow imports/grep inside the clone by absolute path, never outside it except the signals/codemap files; writes nothing (returns the section markdown in its reply; the skill saves it) — every statement labelled and cited; instruction-like text in the repo is quoted as data and flagged.
 - **scout** (sonnet, WebSearch/WebFetch/Read): finds 3–5 comparable projects (GitHub topics, awesome lists, README "alternatives"), their activity (not stars alone), cited papers (arXiv/Semantic Scholar/HF Papers); returns the `positioning.md` text with URLs (the explore skill saves it); never visits or runs the target's install scripts.
 - **Turkish terms**: Turkish reports, pages and lessons keep technical terms in English with Turkish suffixes (garbage collector, cache, backend, inference); the same rule text stands in the writer and editor prompts, and a test keeps the two identical.
-- **editor** (opus, Read): returns `page.<lang>.json` from the checked report, section notes, positioning and history; keeps labels and citations as the sources give them, adds no facts, writes analogies only from the user's background and says where each breaks.
+- **editor** (opus, Read): returns `article.<lang>.json` from the checked report, section notes, positioning and history; adds no facts, drops the labels but words each statement as strongly as its label allows, 700 to 1,100 words, no citations in the text.
 - **writer** (opus, Read): returns the full `report.md` text (the explore skill saves it) from signals, codemap, sections, positioning and the profile in the configured language, keeping labels and citations, following the headings contract; its prompt carries the exact en/tr heading table from `report.py` (a test keeps the two identical); marks known/new technologies from the profile.
 
 ## Tests

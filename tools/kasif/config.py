@@ -1,6 +1,7 @@
 """Configuration, defaults and small shared file helpers."""
 import json
 import os
+import re
 import shutil
 import tempfile
 from pathlib import Path
@@ -19,10 +20,11 @@ INT_RANGES = {
 }
 BOOL_KEYS = ("github_api",)
 PAGE_LANGUAGES = ("auto",) + LANGUAGES
-KEYS = ("language", "page_language", "default_depth") + tuple(INT_RANGES) + BOOL_KEYS
+SITE_NAME_RE = re.compile(r"^(?:[\w][\w .·&-]{0,39})?$")
+KEYS = ("language", "page_language", "site_name", "default_depth") + tuple(INT_RANGES) + BOOL_KEYS
 
 FALLBACK = {
-    "language": "en", "page_language": "auto", "default_depth": "report", "max_analysts": 4,
+    "language": "en", "page_language": "auto", "site_name": "", "default_depth": "report", "max_analysts": 4,
     "clone_timeout_s": 300, "max_repo_mb": 500, "codemap_max_files": 400,
     "github_api": True,
 }
@@ -74,6 +76,9 @@ def _valid(key, val):
             return val
     elif key == "page_language":
         if val in PAGE_LANGUAGES:
+            return val
+    elif key == "site_name":
+        if isinstance(val, str) and SITE_NAME_RE.match(val):
             return val
     elif key == "default_depth":
         if val in DEPTHS:
@@ -127,6 +132,10 @@ def parse_value(key, raw):
         if raw not in PAGE_LANGUAGES:
             raise UsageError(f"page_language must be one of {', '.join(PAGE_LANGUAGES)}")
         return raw
+    if key == "site_name":
+        if not SITE_NAME_RE.match(str(raw).strip()):
+            raise UsageError("site_name must be at most 40 letters, digits, spaces or . · & - (empty: the default name)")
+        return str(raw).strip()
     if key == "default_depth":
         if raw not in DEPTHS:
             raise UsageError(f"default_depth must be one of {', '.join(DEPTHS)}")

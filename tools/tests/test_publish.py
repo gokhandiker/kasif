@@ -10,7 +10,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from fakerepo import make_repo  # noqa: E402
-from kasif import UsageError, config, fetch, history, profile, publish, report  # noqa: E402
+from kasif import UsageError, article, config, fetch, history, profile, publish, report  # noqa: E402
 
 PNG = b"\x89PNG\r\n\x1a\n" + b"\x00" * 64
 FILES = {
@@ -161,6 +161,56 @@ class PublishTest(Base):
         self.assertEqual(publish.short_name("a/b/server.py"), "server.py")
 
 
+def art(**extra):
+    a = {"version": 1, "lang": "tr", "project": "Demo", "topic": "Sunucu", "title": "Demo: küçük sunucu", "dek": "Kısa.",
+         "sections": [
+             {"blocks": [{"type": "p", "text": "Bir **sunucu** <script>alert(1)</script> ve `Option<T>`."}]},
+             {"title": "Nasıl çalışıyor?", "blocks": [
+                 {"type": "flow", "direction": "up", "note": "önceden", "caption": "Akış",
+                  "items": [{"name": "GPU", "text": "hızlı", "accent": True}, {"name": "RAM"}, {"name": "SSD"}]},
+                 {"type": "table", "columns": ["Ne", "Nerede"], "rows": [["Python", "Her yerde"]]},
+                 {"type": "code", "cite": "src/demo/server.py:4-5", "text": "def main():\n    return 1"},
+                 {"type": "image", "path": "docs/arch.png", "alt": "arch", "caption": "Şema"}]}],
+         "sources": [{"text": "Giriş noktası", "cite": "src/demo/server.py:4-5"}]}
+    a.update(extra)
+    return a
+
+
+class ArticleTest(Base):
+    def go(self, obj):
+        (self.dir / "article.tr.json").write_text(json.dumps(obj), encoding="utf-8")
+        return article.publish(self.dir, "tr", self.home)
+
+    def test_renders_escaped_article_with_verified_sources(self):
+        (self.dir / "report.md").write_text("# demo\n", encoding="utf-8")
+        res = self.go(art())
+        self.assertTrue(res["ok"], res)
+        html = Path(res["path"]).read_text(encoding="utf-8")
+        self.assertIn("&lt;script&gt;alert(1)&lt;/script&gt;", html)
+        self.assertEqual(html.count("<script>"), 1)
+        self.assertIn("<code>Option&lt;T&gt;</code>", html)
+        self.assertIn(f"https://github.com/acme/demo/blob/{self.sha}/src/demo/server.py#L4-L5", html)
+        self.assertIn('<div class="arr">↑ önceden</div>', html)
+        self.assertIn('href="report.md"', html)
+        self.assertIn("data:image/png;base64,", html)
+        self.assertIn("Content-Security-Policy", html)
+
+    def test_rejects_labels_paths_in_text_length_and_bad_sources(self):
+        def p(text):
+            return art(sections=[{"blocks": [{"type": "p", "text": text}]}])
+        for bad, needle in ((p("Hızlı [stated]."), "labels"),
+                            (p("Bak `src/demo/server.py:4`."), "sources"),
+                            (art(sections=[{"blocks": [{"type": "p", "text": "kelime " * 400}] * 4}]), "words"),
+                            (art(sources=[{"text": "x", "cite": "src/demo/nope.py:1"}]), "nope.py"),
+                            (art(sources=[]), "sources"),
+                            (p("x") | {"lang": "en"}, "lang"),
+                            (art(sections=[{"blocks": [{"type": "quiz", "items": []}]}]), "quiz")):
+            res = self.go(bad)
+            self.assertFalse(res["ok"], needle)
+            self.assertIn(needle, "\n".join(res["errors"]))
+        self.assertFalse((self.dir / "article.tr.html").exists())
+
+
 class SettingsTest(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
@@ -177,6 +227,12 @@ class SettingsTest(unittest.TestCase):
         self.assertEqual(config.page_language(config.load(self.home)), "tr")
         with self.assertRaises(UsageError):
             config.set_value("page_language", "de", self.home)
+
+    def test_site_name(self):
+        self.assertEqual(config.load(self.home)["site_name"], "")
+        self.assertEqual(config.set_value("site_name", "Seyir Defteri", self.home), {"site_name": "Seyir Defteri"})
+        with self.assertRaises(UsageError):
+            config.set_value("site_name", "<b>x</b>", self.home)
 
     def test_background_set_read_clear_keeps_concepts(self):
         profile.set_level("mcp", "heard", evidence="user stated", home=self.home)
