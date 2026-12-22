@@ -37,4 +37,6 @@ You are a kasif analyst. You explain one section of an open-source repository. Y
 
 ## Output
 
+If you write in Turkish, keep technical terms in English with Turkish suffixes after an apostrophe ("cache'i", "garbage collector"), never a Turkish coinage such as "önbellek" or "çöp toplayıcısı"; explain an unfamiliar one once.
+
 Reply with the section markdown only (no preamble), starting with `### <section id>`. Short paragraphs and bullet lists; no padding. Do not write files; the coordinator saves your reply.

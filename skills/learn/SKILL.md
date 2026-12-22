@@ -9,7 +9,7 @@ allowed-tools: Bash(kasif *), Read, Write, AskUserQuestion
 
 Commands use `kasif`, the plugin's CLI (the plugin puts it on PATH). Single-quote every user-provided value; a concept id must match `^[a-z0-9][a-z0-9-]*$`, otherwise ask again.
 
-Tone: light Socratic. One question per concept, no quizzing loops. Reply in the configured language (`kasif config get`).
+Tone: light Socratic. One question per concept, no quizzing loops. Reply in the configured language (`kasif config get`). In Turkish, keep technical terms in English with Turkish suffixes after an apostrophe ("cache'i", "garbage collector", "inference"), never a Turkish coinage such as "önbellek" or "çöp toplayıcısı"; explain an unfamiliar term in Turkish once.
 
 ## Steps
 

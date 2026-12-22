@@ -66,7 +66,7 @@ kaşif writes reports under its data home (`~/.kasif`, or `KASIF_HOME`). Claude 
    First concept to learn: <id of the first entry of `kasif queue --dir '<report dir>'`>
    ```
    Save the reply unchanged with the Write tool to `<report dir>/page.<page language>.json`, then run `kasif publish --dir '<report dir>' --lang <page language> --open`. It verifies every citation against the pinned commit, renders `report.<page language>.html`, rebuilds the library page and opens the page. If it returns `ok: false`, send the errors once to the same editor ("fix only these; return the full corrected JSON"), save the reply over the JSON and publish again. If errors remain, show them: the report stands, only the page is missing.
-11. **Present** in the configured language: the card (status line first), a 5-line summary, what changed since the previous report if any, the top 5 of `kasif queue --dir '<report dir>'`, and on their own lines the report path, the page path and the library page path (`library` in the publish result; for `card` run `kasif library`). Offer `/kasif:learn <first concept>`.
+11. **Present** in the configured language (Turkish keeps technical terms in English, as in the page): the card (status line first), a 5-line summary, what changed since the previous report if any, the top 5 of `kasif queue --dir '<report dir>'`, and on their own lines the report path, the page path and the library page path (`library` in the publish result; for `card` run `kasif library`). Offer `/kasif:learn <first concept>`.
 
 ## Rules
 

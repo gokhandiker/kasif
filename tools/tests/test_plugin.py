@@ -53,6 +53,23 @@ class WriterHeadingsTests(unittest.TestCase):
         self.assertEqual(got, report.HEADINGS)
 
 
+class TurkishTermsTests(unittest.TestCase):
+    MARK = "**Turkish text keeps technical terms in English.**"
+
+    def rule(self, agent):
+        text = (ROOT / "agents" / f"{agent}.md").read_text(encoding="utf-8")
+        return [ln for ln in text.splitlines() if ln.startswith(self.MARK)]
+
+    def test_writer_and_editor_carry_the_same_rule(self):
+        self.assertEqual(len(self.rule("writer")), 1)
+        self.assertEqual(self.rule("writer"), self.rule("editor"))
+        self.assertIn("garbage collector", self.rule("writer")[0])
+
+    def test_analyst_and_learn_keep_terms_in_english(self):
+        for path in ("agents/analyst.md", "skills/learn/SKILL.md"):
+            self.assertIn("keep technical terms in English", (ROOT / path).read_text(encoding="utf-8"), path)
+
+
 class AgentToolTests(unittest.TestCase):
     def test_writer_and_scout_cannot_write(self):
         for name in ("writer", "scout", "analyst", "editor"):
